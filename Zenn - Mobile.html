@@ -1,0 +1,3196 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-glass-style="clear">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Zenn iOS — Liquid Glass Study Sanctuary</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* ===================================================================== */
+    /* 1. 12 THEMES (6 LIGHT + 6 DARK) & iOS 26 LIQUID GLASS TOKENS          */
+    /* ===================================================================== */
+    :root,
+    html[data-theme="light"] {
+      --bg-grad-1: #dff2e7;
+      --bg-grad-2: #f6fcf9;
+      --bg-grad-3: #cbe8d9;
+      --orb-1: rgba(45, 106, 79, 0.24);
+      --orb-2: rgba(82, 183, 136, 0.26);
+      --glass-surface: rgba(255, 255, 255, 0.44);
+      --glass-surface-elevated: rgba(255, 255, 255, 0.68);
+      --glass-tinted: rgba(232, 247, 239, 0.64);
+      --specular-rim: rgba(255, 255, 255, 0.92);
+      --specular-bottom: rgba(255, 255, 255, 0.35);
+      --chromatic-edge: linear-gradient(135deg, rgba(255,255,255,0.95) 0%, rgba(167,243,208,0.45) 45%, rgba(147,197,253,0.35) 75%, rgba(255,255,255,0.85) 100%);
+      --glass-shadow: 0 12px 32px -4px rgba(18, 43, 32, 0.12), 0 2px 6px rgba(18, 43, 32, 0.06);
+      --text-primary: #0f261c;
+      --text-secondary: #325444;
+      --text-muted: #567868;
+      --accent-primary: #1b4332;
+      --accent-secondary: #2d6a4f;
+      --accent-highlight: #378b65;
+      --accent-soft: rgba(45, 106, 79, 0.12);
+      --input-bg: rgba(255, 255, 255, 0.62);
+      --input-border: rgba(255, 255, 255, 0.78);
+      --chart-grid: rgba(27, 67, 50, 0.12);
+      --spec-x: 28%;
+      --spec-y: 16%;
+    }
+
+    html[data-theme="matcha"] {
+      --bg-grad-1: #ebf3e2;
+      --bg-grad-2: #fafcf6;
+      --bg-grad-3: #dce9ce;
+      --orb-1: rgba(107, 142, 78, 0.24);
+      --orb-2: rgba(163, 177, 138, 0.28);
+      --glass-surface: rgba(252, 254, 248, 0.46);
+      --glass-surface-elevated: rgba(255, 255, 252, 0.72);
+      --glass-tinted: rgba(238, 246, 228, 0.68);
+      --specular-rim: rgba(255, 255, 255, 0.94);
+      --specular-bottom: rgba(255, 255, 255, 0.38);
+      --text-primary: #202e1b;
+      --text-secondary: #435939;
+      --text-muted: #657c5a;
+      --accent-primary: #466637;
+      --accent-secondary: #5f834c;
+      --accent-highlight: #75995e;
+      --accent-soft: rgba(98, 134, 79, 0.13);
+      --input-bg: rgba(255, 255, 252, 0.68);
+      --input-border: rgba(255, 255, 255, 0.8);
+      --chart-grid: rgba(74, 107, 59, 0.14);
+    }
+
+    html[data-theme="linen"] {
+      --bg-grad-1: #f4ede3;
+      --bg-grad-2: #fcfaf7;
+      --bg-grad-3: #e8ddd0;
+      --orb-1: rgba(154, 123, 89, 0.20);
+      --orb-2: rgba(196, 169, 132, 0.24);
+      --glass-surface: rgba(255, 252, 247, 0.48);
+      --glass-surface-elevated: rgba(255, 253, 249, 0.74);
+      --glass-tinted: rgba(246, 238, 227, 0.68);
+      --text-primary: #2b2118;
+      --text-secondary: #584737;
+      --text-muted: #7e6b59;
+      --accent-primary: #664a31;
+      --accent-secondary: #876545;
+      --accent-highlight: #a37e5c;
+      --accent-soft: rgba(139, 106, 74, 0.12);
+      --input-bg: rgba(255, 253, 249, 0.68);
+      --input-border: rgba(255, 255, 255, 0.8);
+      --chart-grid: rgba(107, 79, 53, 0.14);
+    }
+
+    html[data-theme="sky"] {
+      --bg-grad-1: #dff0fc;
+      --bg-grad-2: #f6fbff;
+      --bg-grad-3: #cde4f7;
+      --orb-1: rgba(56, 128, 194, 0.20);
+      --orb-2: rgba(99, 168, 224, 0.25);
+      --glass-surface: rgba(255, 255, 255, 0.45);
+      --glass-surface-elevated: rgba(255, 255, 255, 0.72);
+      --glass-tinted: rgba(228, 243, 255, 0.66);
+      --text-primary: #0e263d;
+      --text-secondary: #2e4a64;
+      --text-muted: #536e88;
+      --accent-primary: #1a5686;
+      --accent-secondary: #2774b2;
+      --accent-highlight: #4190d0;
+      --accent-soft: rgba(43, 122, 184, 0.12);
+      --input-bg: rgba(255, 255, 255, 0.68);
+      --input-border: rgba(255, 255, 255, 0.82);
+      --chart-grid: rgba(29, 91, 140, 0.14);
+    }
+
+    html[data-theme="rose"] {
+      --bg-grad-1: #f9eaee;
+      --bg-grad-2: #fff9fa;
+      --bg-grad-3: #f0dce1;
+      --orb-1: rgba(186, 104, 122, 0.20);
+      --orb-2: rgba(217, 149, 163, 0.25);
+      --glass-surface: rgba(255, 250, 251, 0.48);
+      --glass-surface-elevated: rgba(255, 252, 253, 0.74);
+      --glass-tinted: rgba(250, 234, 239, 0.68);
+      --text-primary: #381923;
+      --text-secondary: #683a48;
+      --text-muted: #8c5d6b;
+      --accent-primary: #8a3950;
+      --accent-secondary: #a84c66;
+      --accent-highlight: #c46a83;
+      --accent-soft: rgba(173, 81, 107, 0.12);
+      --input-bg: rgba(255, 253, 253, 0.68);
+      --input-border: rgba(255, 255, 255, 0.82);
+      --chart-grid: rgba(143, 61, 84, 0.14);
+    }
+
+    html[data-theme="sand"] {
+      --bg-grad-1: #f7eed8;
+      --bg-grad-2: #fffdf5;
+      --bg-grad-3: #ede0be;
+      --orb-1: rgba(194, 140, 56, 0.22);
+      --orb-2: rgba(224, 178, 92, 0.24);
+      --glass-surface: rgba(255, 252, 242, 0.48);
+      --glass-surface-elevated: rgba(255, 253, 246, 0.74);
+      --glass-tinted: rgba(248, 239, 216, 0.68);
+      --text-primary: #30220d;
+      --text-secondary: #5e451e;
+      --text-muted: #82673c;
+      --accent-primary: #875816;
+      --accent-secondary: #a87020;
+      --accent-highlight: #c78d36;
+      --accent-soft: rgba(173, 117, 36, 0.12);
+      --input-bg: rgba(255, 253, 247, 0.68);
+      --input-border: rgba(255, 255, 255, 0.82);
+      --chart-grid: rgba(140, 93, 25, 0.14);
+    }
+
+    /* 6 Dark Modes */
+    html[data-theme="dark"] {
+      --bg-grad-1: #06130e;
+      --bg-grad-2: #0c1f17;
+      --bg-grad-3: #050e0a;
+      --orb-1: rgba(45, 106, 79, 0.32);
+      --orb-2: rgba(64, 145, 108, 0.24);
+      --glass-surface: rgba(20, 46, 35, 0.44);
+      --glass-surface-elevated: rgba(24, 54, 42, 0.68);
+      --glass-tinted: rgba(18, 44, 33, 0.68);
+      --specular-rim: rgba(216, 243, 220, 0.34);
+      --specular-bottom: rgba(116, 198, 157, 0.12);
+      --chromatic-edge: linear-gradient(135deg, rgba(216,243,220,0.42) 0%, rgba(116,198,157,0.16) 50%, rgba(96,165,250,0.16) 80%, rgba(216,243,220,0.34) 100%);
+      --glass-shadow: 0 16px 38px rgba(0, 0, 0, 0.48), 0 2px 8px rgba(0, 0, 0, 0.28);
+      --text-primary: #eaf7f0;
+      --text-secondary: #b7e4c7;
+      --text-muted: #84b59c;
+      --accent-primary: #2d6a4f;
+      --accent-secondary: #40916c;
+      --accent-highlight: #74c69d;
+      --accent-soft: rgba(116, 198, 157, 0.16);
+      --input-bg: rgba(13, 32, 24, 0.64);
+      --input-border: rgba(149, 213, 178, 0.24);
+      --chart-grid: rgba(149, 213, 178, 0.14);
+    }
+
+    html[data-theme="dusk"] {
+      --bg-grad-1: #0b1b1f;
+      --bg-grad-2: #12282e;
+      --bg-grad-3: #081417;
+      --orb-1: rgba(45, 125, 122, 0.32);
+      --orb-2: rgba(82, 168, 152, 0.24);
+      --glass-surface: rgba(20, 45, 52, 0.46);
+      --glass-surface-elevated: rgba(25, 55, 63, 0.70);
+      --glass-tinted: rgba(19, 44, 50, 0.68);
+      --specular-rim: rgba(190, 236, 228, 0.32);
+      --specular-bottom: rgba(107, 196, 182, 0.12);
+      --text-primary: #e6f4f1;
+      --text-secondary: #b4dcd5;
+      --text-muted: #7fb2a9;
+      --accent-primary: #256463;
+      --accent-secondary: #35837f;
+      --accent-highlight: #6bc4b6;
+      --accent-soft: rgba(107, 196, 182, 0.16);
+      --input-bg: rgba(14, 34, 39, 0.64);
+      --input-border: rgba(148, 214, 204, 0.24);
+      --chart-grid: rgba(148, 214, 204, 0.15);
+    }
+
+    html[data-theme="noir"] {
+      --bg-grad-1: #020605;
+      --bg-grad-2: #06100c;
+      --bg-grad-3: #010403;
+      --orb-1: rgba(16, 185, 129, 0.22);
+      --orb-2: rgba(5, 150, 105, 0.20);
+      --glass-surface: rgba(14, 24, 20, 0.52);
+      --glass-surface-elevated: rgba(18, 32, 26, 0.74);
+      --glass-tinted: rgba(12, 24, 19, 0.72);
+      --specular-rim: rgba(167, 243, 208, 0.28);
+      --specular-bottom: rgba(52, 211, 153, 0.10);
+      --text-primary: #f1fbf6;
+      --text-secondary: #a7f3d0;
+      --text-muted: #6ee7b7;
+      --accent-primary: #065f46;
+      --accent-secondary: #047857;
+      --accent-highlight: #34d399;
+      --accent-soft: rgba(52, 211, 153, 0.15);
+      --input-bg: rgba(8, 15, 12, 0.68);
+      --input-border: rgba(110, 231, 183, 0.22);
+      --chart-grid: rgba(110, 231, 183, 0.12);
+    }
+
+    html[data-theme="ocean"] {
+      --bg-grad-1: #061121;
+      --bg-grad-2: #0b1f38;
+      --bg-grad-3: #040d1a;
+      --orb-1: rgba(56, 130, 216, 0.28);
+      --orb-2: rgba(29, 78, 137, 0.32);
+      --glass-surface: rgba(16, 36, 64, 0.48);
+      --glass-surface-elevated: rgba(20, 45, 79, 0.72);
+      --glass-tinted: rgba(15, 35, 62, 0.70);
+      --specular-rim: rgba(191, 219, 254, 0.30);
+      --specular-bottom: rgba(96, 165, 250, 0.12);
+      --text-primary: #e8f1fc;
+      --text-secondary: #bfdbfe;
+      --text-muted: #84b0e3;
+      --accent-primary: #1d4ed8;
+      --accent-secondary: #2563eb;
+      --accent-highlight: #60a5fa;
+      --accent-soft: rgba(96, 165, 250, 0.16);
+      --input-bg: rgba(10, 24, 44, 0.66);
+      --input-border: rgba(147, 197, 253, 0.24);
+      --chart-grid: rgba(147, 197, 253, 0.14);
+    }
+
+    html[data-theme="ember"] {
+      --bg-grad-1: #140f0e;
+      --bg-grad-2: #211715;
+      --bg-grad-3: #0f0b0a;
+      --orb-1: rgba(217, 119, 6, 0.26);
+      --orb-2: rgba(180, 83, 9, 0.26);
+      --glass-surface: rgba(38, 26, 23, 0.50);
+      --glass-surface-elevated: rgba(48, 33, 29, 0.72);
+      --glass-tinted: rgba(36, 24, 21, 0.70);
+      --specular-rim: rgba(253, 230, 138, 0.28);
+      --specular-bottom: rgba(245, 158, 11, 0.10);
+      --text-primary: #fbf3ea;
+      --text-secondary: #f3d4b0;
+      --text-muted: #c9a47e;
+      --accent-primary: #b45309;
+      --accent-secondary: #d97706;
+      --accent-highlight: #f59e0b;
+      --accent-soft: rgba(245, 158, 11, 0.16);
+      --input-bg: rgba(26, 18, 16, 0.66);
+      --input-border: rgba(251, 191, 36, 0.24);
+      --chart-grid: rgba(251, 191, 36, 0.14);
+    }
+
+    html[data-theme="plum"] {
+      --bg-grad-1: #120b18;
+      --bg-grad-2: #1f132a;
+      --bg-grad-3: #0d0812;
+      --orb-1: rgba(168, 85, 247, 0.26);
+      --orb-2: rgba(126, 34, 206, 0.28);
+      --glass-surface: rgba(34, 21, 46, 0.50);
+      --glass-surface-elevated: rgba(43, 27, 58, 0.72);
+      --glass-tinted: rgba(32, 20, 43, 0.70);
+      --specular-rim: rgba(233, 213, 255, 0.28);
+      --specular-bottom: rgba(192, 132, 252, 0.12);
+      --text-primary: #f6efff;
+      --text-secondary: #e2ccf9;
+      --text-muted: #b694d9;
+      --accent-primary: #7e22ce;
+      --accent-secondary: #9333ea;
+      --accent-highlight: #c084fc;
+      --accent-soft: rgba(192, 132, 252, 0.16);
+      --input-bg: rgba(22, 14, 31, 0.66);
+      --input-border: rgba(216, 180, 254, 0.24);
+      --chart-grid: rgba(216, 180, 254, 0.14);
+    }
+
+    /* Clear vs Tinted Liquid Glass Mode (iOS 26 Setting) */
+    html[data-glass-style="tinted"] {
+      --glass-surface: var(--glass-tinted);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", sans-serif;
+    }
+
+    .font-editorial {
+      font-family: "Fraunces", "New York", Georgia, serif;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100dvh;
+      color: var(--text-primary);
+      background: linear-gradient(155deg, var(--bg-grad-1) 0%, var(--bg-grad-2) 48%, var(--bg-grad-3) 100%);
+      overflow-x: hidden;
+      overscroll-behavior-y: none;
+    }
+
+    /* ===================================================================== */
+    /* 2. iOS 26 LIQUID GLASS MATERIAL, SPECULAR REFLECTIONS & LENSING       */
+    /* ===================================================================== */
+    .liquid-glass {
+      position: relative;
+      background: var(--glass-surface);
+      backdrop-filter: blur(26px) saturate(195%);
+      -webkit-backdrop-filter: blur(26px) saturate(195%);
+      border-radius: 26px;
+      box-shadow:
+        var(--glass-shadow),
+        inset 0 1.5px 1px var(--specular-rim),
+        inset 0 -1px 1px var(--specular-bottom);
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), background 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    /* Specular directional sheen & chromatic edge refraction */
+    .liquid-glass::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1px;
+      background: var(--chromatic-edge);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+      opacity: 0.92;
+    }
+
+    .liquid-glass::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(
+        circle at var(--spec-x) var(--spec-y),
+        rgba(255, 255, 255, 0.34) 0%,
+        rgba(255, 255, 255, 0.08) 32%,
+        transparent 68%
+      );
+      pointer-events: none;
+      mix-blend-mode: overlay;
+      transition: opacity 0.2s ease;
+    }
+
+    .liquid-card-inner {
+      position: relative;
+      background: var(--glass-surface-elevated);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      border-radius: 18px;
+      border: 1px solid var(--specular-rim);
+      box-shadow:
+        0 6px 18px rgba(15, 38, 28, 0.06),
+        inset 0 1px 0.5px var(--specular-rim);
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s ease;
+    }
+    .liquid-card-inner:active {
+      transform: scale(0.975);
+    }
+
+    /* iPhone Hero Sanctuary Banner with Specular Rim */
+    .ios-hero-banner {
+      position: relative;
+      border-radius: 28px;
+      background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-secondary) 58%, var(--accent-highlight) 100%);
+      box-shadow:
+        0 18px 36px -6px rgba(18, 43, 32, 0.28),
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.65),
+        inset 0 -1.5px 2px rgba(0, 0, 0, 0.18);
+      color: #ffffff;
+      overflow: hidden;
+    }
+    .ios-hero-banner::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at var(--spec-x) var(--spec-y), rgba(255,255,255,0.34), transparent 62%);
+      pointer-events: none;
+    }
+
+    /* ===================================================================== */
+    /* 3. DYNAMIC ISLAND LIVE ACTIVITY & FLOATING iOS 26 BOTTOM TAB BAR      */
+    /* ===================================================================== */
+    .ios-top-chrome {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      padding-top: max(10px, env(safe-area-inset-top));
+      padding-bottom: 8px;
+      backdrop-filter: blur(18px) saturate(180%);
+      -webkit-backdrop-filter: blur(18px) saturate(180%);
+      background: linear-gradient(to bottom, var(--glass-surface-elevated), transparent);
+    }
+
+    .dynamic-island-pill {
+      background: #0a0f0d;
+      color: #ffffff;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow:
+        0 8px 24px rgba(0, 0, 0, 0.28),
+        inset 0 1px 0.5px rgba(255, 255, 255, 0.32);
+      transition: all 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .dynamic-island-pill.is-live {
+      background: linear-gradient(135deg, #0b1f17 0%, #163829 100%);
+      border-color: rgba(116, 198, 157, 0.55);
+      box-shadow:
+        0 10px 28px rgba(27, 67, 50, 0.42),
+        inset 0 1px 1px rgba(255, 255, 255, 0.45);
+    }
+
+    /* Floating iOS 26 Liquid Glass Bottom Tab Bar */
+    .ios-tab-dock {
+      position: fixed;
+      left: 50%;
+      bottom: max(12px, env(safe-area-inset-bottom));
+      transform: translateX(-50%);
+      width: min(440px, calc(100vw - 24px));
+      z-index: 45;
+      border-radius: 999px;
+      padding: 6px;
+      background: var(--glass-surface-elevated);
+      backdrop-filter: blur(32px) saturate(210%);
+      -webkit-backdrop-filter: blur(32px) saturate(210%);
+      box-shadow:
+        0 16px 40px rgba(10, 28, 20, 0.20),
+        0 2px 8px rgba(10, 28, 20, 0.08),
+        inset 0 1.5px 1px var(--specular-rim),
+        inset 0 -1px 1px var(--specular-bottom);
+      transition: all 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .ios-tab-dock::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 999px;
+      padding: 1px;
+      background: var(--chromatic-edge);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+    .ios-tab-dock.is-condensed {
+      width: min(320px, calc(100vw - 96px));
+      padding: 4px 8px;
+      opacity: 0.92;
+    }
+    .ios-tab-dock.is-condensed .tab-label {
+      display: none;
+    }
+    .ios-tab-dock.is-condensed .ios-tab-btn {
+      padding-top: 7px;
+      padding-bottom: 7px;
+    }
+
+    .ios-tab-btn {
+      position: relative;
+      z-index: 2;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      padding: 7px 4px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--text-secondary);
+      transition: color 0.2s ease, transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+    }
+    .ios-tab-btn:active {
+      transform: scale(0.92);
+    }
+    .ios-tab-btn.active {
+      color: var(--accent-primary);
+    }
+    html[data-theme="dark"] .ios-tab-btn.active,
+    html[data-theme="dusk"] .ios-tab-btn.active,
+    html[data-theme="noir"] .ios-tab-btn.active,
+    html[data-theme="ocean"] .ios-tab-btn.active,
+    html[data-theme="ember"] .ios-tab-btn.active,
+    html[data-theme="plum"] .ios-tab-btn.active {
+      color: #ffffff;
+    }
+
+    /* Morphing Liquid Glass Selection Pill behind active tab */
+    #tabGlassIndicator {
+      position: absolute;
+      top: 5px;
+      bottom: 5px;
+      left: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.82);
+      box-shadow:
+        0 4px 14px rgba(18, 43, 32, 0.14),
+        inset 0 1px 1px #ffffff;
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), width 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 1;
+      pointer-events: none;
+    }
+    html[data-theme="dark"] #tabGlassIndicator,
+    html[data-theme="dusk"] #tabGlassIndicator,
+    html[data-theme="noir"] #tabGlassIndicator,
+    html[data-theme="ocean"] #tabGlassIndicator,
+    html[data-theme="ember"] #tabGlassIndicator,
+    html[data-theme="plum"] #tabGlassIndicator {
+      background: var(--accent-secondary);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.45);
+    }
+
+    /* ===================================================================== */
+    /* 4. iOS BOTTOM SHEETS, BUTTONS, SEGMENTED CONTROLS & INPUTS            */
+    /* ===================================================================== */
+    .ios-sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(6, 16, 12, 0.46);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    .ios-sheet-backdrop.is-open {
+      display: flex;
+      animation: fadeInBackdrop 0.22s ease forwards;
+    }
+    .ios-sheet-panel {
+      width: 100%;
+      max-width: 480px;
+      max-height: 90dvh;
+      overflow-y: auto;
+      border-radius: 34px 34px 0 0;
+      padding: 12px 20px calc(24px + env(safe-area-inset-bottom));
+      background: var(--glass-surface-elevated);
+      backdrop-filter: blur(34px) saturate(210%);
+      -webkit-backdrop-filter: blur(34px) saturate(210%);
+      box-shadow:
+        0 -14px 44px rgba(0, 0, 0, 0.24),
+        inset 0 1.5px 1px var(--specular-rim);
+      animation: sheetSlideUp 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .ios-grabber {
+      width: 38px;
+      height: 5px;
+      border-radius: 999px;
+      background: var(--text-muted);
+      opacity: 0.38;
+      margin: 0 auto 14px auto;
+    }
+    @keyframes sheetSlideUp {
+      from { transform: translateY(100%); }
+      to { transform: translateY(0); }
+    }
+    @keyframes fadeInBackdrop {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    /* Liquid Glass Pill Buttons */
+    .btn-liquid-primary {
+      position: relative;
+      background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+      color: #ffffff;
+      border-radius: 999px;
+      padding: 10px 18px;
+      font-weight: 700;
+      font-size: 0.84rem;
+      box-shadow:
+        0 8px 20px -4px rgba(27, 67, 50, 0.36),
+        inset 0 1px 0.8px rgba(255, 255, 255, 0.55);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), filter 0.18s ease;
+    }
+    .btn-liquid-primary:active {
+      transform: scale(0.95);
+    }
+
+    .btn-liquid-glass {
+      position: relative;
+      background: var(--glass-surface-elevated);
+      backdrop-filter: blur(18px) saturate(180%);
+      -webkit-backdrop-filter: blur(18px) saturate(180%);
+      color: var(--text-primary);
+      border-radius: 999px;
+      padding: 9px 15px;
+      font-weight: 600;
+      font-size: 0.82rem;
+      border: 1px solid var(--specular-rim);
+      box-shadow:
+        0 4px 12px rgba(15, 38, 28, 0.06),
+        inset 0 1px 0.5px var(--specular-rim);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .btn-liquid-glass:active {
+      transform: scale(0.95);
+    }
+
+    .zenn-ios-input {
+      background: var(--input-bg);
+      border: 1px solid var(--input-border);
+      color: var(--text-primary);
+      border-radius: 16px;
+      padding: 11px 14px;
+      font-size: 16px; /* Prevents iOS Safari auto-zoom on focus */
+      outline: none;
+      width: 100%;
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.04);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .zenn-ios-input:focus {
+      border-color: var(--accent-highlight);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    /* iOS Segmented Control */
+    .ios-segmented {
+      display: flex;
+      padding: 3px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid var(--specular-bottom);
+    }
+    .ios-seg-btn {
+      flex: 1;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .ios-seg-btn.active {
+      background: var(--glass-surface-elevated);
+      color: var(--text-primary);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.10), inset 0 1px 0.5px var(--specular-rim);
+    }
+
+    /* iOS Toggle Switch */
+    .ios-switch {
+      position: relative;
+      display: inline-block;
+      width: 51px;
+      height: 31px;
+      flex-shrink: 0;
+    }
+    .ios-switch input { opacity: 0; width: 0; height: 0; }
+    .ios-slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background-color: rgba(120, 120, 128, 0.28);
+      transition: 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      border-radius: 999px;
+    }
+    .ios-slider:before {
+      position: absolute;
+      content: "";
+      height: 27px;
+      width: 27px;
+      left: 2px;
+      bottom: 2px;
+      background-color: #ffffff;
+      transition: 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      border-radius: 50%;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.18), 0 1px 1px rgba(0, 0, 0, 0.08);
+    }
+    input:checked + .ios-slider { background-color: #34c759; }
+    input:checked + .ios-slider:before { transform: translateX(20px); }
+
+    /* Stamp Grade Seals */
+    .grade-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 2px 10px;
+      border-radius: 9px;
+      letter-spacing: 0.05em;
+      border: 1.5px dashed currentColor;
+      transform: rotate(-2deg);
+    }
+    .grade-A { background: rgba(16, 185, 129, 0.18); color: #047857; }
+    .grade-B { background: rgba(59, 130, 246, 0.16); color: #1d4ed8; }
+    .grade-C { background: rgba(245, 158, 11, 0.18); color: #b45309; }
+    .grade-S { background: rgba(249, 115, 22, 0.18); color: #c2410c; }
+    .grade-F { background: rgba(239, 68, 68, 0.18); color: #b91c1c; }
+    html[data-theme="dark"] .grade-A, html[data-theme="dusk"] .grade-A, html[data-theme="noir"] .grade-A, html[data-theme="ocean"] .grade-A, html[data-theme="ember"] .grade-A, html[data-theme="plum"] .grade-A { color: #6ee7b7; }
+    html[data-theme="dark"] .grade-B, html[data-theme="dusk"] .grade-B, html[data-theme="noir"] .grade-B, html[data-theme="ocean"] .grade-B, html[data-theme="ember"] .grade-B, html[data-theme="plum"] .grade-B { color: #93c5fd; }
+    html[data-theme="dark"] .grade-C, html[data-theme="dusk"] .grade-C, html[data-theme="noir"] .grade-C, html[data-theme="ocean"] .grade-C, html[data-theme="ember"] .grade-C, html[data-theme="plum"] .grade-C { color: #fcd34d; }
+    html[data-theme="dark"] .grade-S, html[data-theme="dusk"] .grade-S, html[data-theme="noir"] .grade-S, html[data-theme="ocean"] .grade-S, html[data-theme="ember"] .grade-S, html[data-theme="plum"] .grade-S { color: #fdba74; }
+    html[data-theme="dark"] .grade-F, html[data-theme="dusk"] .grade-F, html[data-theme="noir"] .grade-F, html[data-theme="ocean"] .grade-F, html[data-theme="ember"] .grade-F, html[data-theme="plum"] .grade-F { color: #fca5a5; }
+
+    /* Ambient Orbs */
+    .ambient-orb {
+      position: fixed;
+      border-radius: 9999px;
+      filter: blur(68px);
+      pointer-events: none;
+      z-index: 0;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Horizontal Pill Scrollers (Hide Scrollbar) */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* 3D Flashcard Flip */
+    .flashcard-scene { perspective: 1100px; }
+    .flashcard-inner {
+      position: relative;
+      width: 100%;
+      min-height: 195px;
+      transform-style: preserve-3d;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+    }
+    .flashcard-inner.is-flipped { transform: rotateY(180deg); }
+    .flashcard-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 22px;
+      border-radius: 24px;
+      text-align: center;
+    }
+    .flashcard-back { transform: rotateY(180deg); }
+
+    /* Before / After Comparison Slider */
+    .ba-container {
+      position: relative;
+      width: 100%;
+      max-height: 56vh;
+      overflow: hidden;
+      border-radius: 18px;
+      user-select: none;
+      background: #0b1913;
+    }
+    .ba-container img { display: block; width: 100%; max-height: 56vh; object-fit: contain; }
+    .ba-after-wrap { position: absolute; inset: 0; overflow: hidden; width: 50%; }
+    .ba-divider { position: absolute; top: 0; bottom: 0; left: 50%; width: 3px; background: #fff; box-shadow: 0 0 10px rgba(0,0,0,0.5); pointer-events: none; z-index: 5; }
+    .ba-knob { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); width: 34px; height: 34px; border-radius: 999px; background: var(--accent-primary); color: #fff; border: 2px solid #fff; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800; pointer-events: none; z-index: 6; }
+    .ba-range { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; z-index: 10; }
+
+    /* Annotations */
+    .anno-highlight { position: absolute; border-radius: 4px; pointer-events: none; mix-blend-mode: multiply; }
+    .anno-sticky { position: absolute; min-width: 110px; max-width: 175px; padding: 7px 9px; border-radius: 10px; background: #fef08a; color: #422006; font-size: 11px; font-weight: 600; box-shadow: 0 6px 16px rgba(0,0,0,0.22); border: 1px solid #facc15; pointer-events: auto; }
+
+    /* Booting Screen */
+    #bootScreen {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(155deg, var(--bg-grad-1) 0%, var(--bg-grad-2) 50%, var(--bg-grad-3) 100%);
+      transition: opacity 0.55s ease, visibility 0.55s ease;
+    }
+    #bootScreen.is-hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+
+    /* Full-Screen Focus Lock Overlay */
+    #focusLockOverlay {
+      position: fixed;
+      inset: 0;
+      z-index: 95;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(155deg, var(--bg-grad-1) 0%, var(--bg-grad-2) 50%, var(--bg-grad-3) 100%);
+      backdrop-filter: blur(30px);
+      -webkit-backdrop-filter: blur(30px);
+    }
+    #focusLockOverlay.hidden { display: none !important; }
+    .focus-breath-ring { animation: focusRingPulse 5s ease-in-out infinite; }
+    @keyframes focusRingPulse {
+      0%, 100% { transform: scale(1); opacity: 0.55; }
+      50% { transform: scale(1.06); opacity: 0.95; }
+    }
+
+    /* Medal Tiers */
+    .medal-card {
+      border-radius: 18px;
+      padding: 12px;
+      background: var(--glass-surface-elevated);
+      border: 1px solid var(--specular-rim);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+    }
+    .medal-card.is-locked { opacity: 0.56; filter: grayscale(0.45); }
+    .medal-card.is-unlocked { border-color: var(--accent-highlight); }
+    .medal-stamp {
+      width: 34px; height: 34px; border-radius: 11px;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 0.72rem; border: 1.5px dashed currentColor; flex-shrink: 0;
+    }
+    .tier-bronze { background: rgba(180, 83, 9, 0.15); color: #b45309; }
+    .tier-silver { background: rgba(100, 116, 139, 0.18); color: #334155; }
+    .tier-gold { background: rgba(234, 179, 8, 0.20); color: #a16207; }
+    .tier-emerald { background: rgba(16, 185, 129, 0.20); color: #047857; }
+    .tier-mythic { background: rgba(13, 148, 136, 0.22); color: #0f766e; }
+
+    .theme-pill {
+      padding: 9px 10px;
+      border-radius: 14px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid var(--specular-rim);
+      background: var(--glass-surface-elevated);
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .theme-pill .swatch { width: 14px; height: 14px; border-radius: 999px; flex-shrink: 0; }
+    .theme-pill.is-active { background: var(--accent-primary); color: #ffffff; }
+
+    @keyframes viewFade {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .view-anim { animation: viewFade 0.28s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+    @media print {
+      body * { visibility: hidden; }
+      #quoteSheet, #quoteSheetPrintArea, #quoteSheetPrintArea * { visibility: visible; }
+      #quoteSheet { position: fixed !important; inset: 0 !important; background: #fff !important; display: flex !important; }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Ambient Light Orbs -->
+  <div id="ambientOrb1" class="ambient-orb" style="width: 340px; height: 340px; top: -70px; left: -60px; background: var(--orb-1);"></div>
+  <div id="ambientOrb2" class="ambient-orb" style="width: 380px; height: 380px; bottom: 40px; right: -80px; background: var(--orb-2);"></div>
+
+  <!-- ===================================================================== -->
+  <!-- BOOTING SCREEN OVERLAY                                                -->
+  <!-- ===================================================================== -->
+  <div id="bootScreen" aria-label="Loading Zenn iOS">
+    <div class="relative z-10 liquid-glass px-8 py-8 flex flex-col items-center text-center max-w-[330px] w-[88%]">
+      <div class="relative w-32 h-32 flex items-center justify-center mb-4">
+        <svg class="w-32 h-32 -rotate-90" viewBox="0 0 120 120">
+          <circle cx="60" cy="60" r="52" stroke="var(--accent-soft)" stroke-width="6" fill="none"/>
+          <circle id="bootProgressRing" cx="60" cy="60" r="52" stroke="url(#bootRingGrad)" stroke-width="6" stroke-linecap="round" fill="none" stroke-dasharray="326.73" stroke-dashoffset="326.73" style="transition: stroke-dashoffset 0.22s ease;"/>
+          <defs>
+            <linearGradient id="bootRingGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#1b4332"/>
+              <stop offset="100%" stop-color="#52b788"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <div class="absolute inset-0 flex flex-col items-center justify-center">
+          <div class="w-11 h-11 rounded-[15px] bg-gradient-to-br from-[#1b4332] to-[#40916c] flex items-center justify-center text-white font-editorial font-bold text-xl shadow-md mb-1">Z</div>
+          <span id="bootPercentText" class="text-[11px] font-extrabold tracking-wider" style="color: var(--accent-highlight);">0%</span>
+        </div>
+      </div>
+      <h1 class="font-editorial text-3xl font-bold tracking-[0.14em]">Zenn</h1>
+      <p class="text-xs font-medium mt-1" style="color: var(--text-muted);">iOS Liquid Glass Sanctuary</p>
+      <p id="bootStatusText" class="text-xs font-semibold mt-3" style="color: var(--text-secondary);">Refracting morning light...</p>
+      <div class="flex items-center gap-2.5 mt-5">
+        <button onclick="dismissBootScreen()" class="btn-liquid-glass text-xs px-4 py-2">Skip</button>
+        <button id="bootEnterBtn" onclick="dismissBootScreen()" class="btn-liquid-primary text-xs px-5 py-2 hidden">Enter</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- FULL-SCREEN FOCUS TIMER LOCK OVERLAY                                  -->
+  <!-- ===================================================================== -->
+  <div id="focusLockOverlay" class="hidden" aria-label="Focus Lock Mode">
+    <div class="flex flex-col items-center justify-center text-center p-6 max-w-[390px] w-full gap-5">
+      <span class="px-4 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-widest" style="background: var(--accent-soft); color: var(--accent-highlight);">
+        Focus Lock Active
+      </span>
+      <h2 id="focusLockSubject" class="font-editorial text-2xl font-bold">Deep Work</h2>
+
+      <div class="relative w-60 h-60 flex items-center justify-center">
+        <svg class="absolute inset-0 w-full h-full focus-breath-ring" viewBox="0 0 240 240" fill="none">
+          <circle cx="120" cy="120" r="108" stroke="var(--accent-highlight)" stroke-opacity="0.28" stroke-width="2" stroke-dasharray="6 10" />
+          <circle cx="120" cy="120" r="96" stroke="var(--accent-secondary)" stroke-opacity="0.38" stroke-width="4" />
+        </svg>
+        <div class="liquid-glass w-44 h-44 rounded-full flex flex-col items-center justify-center shadow-2xl">
+          <div id="focusLockClock" class="text-5xl font-extrabold tabular-nums tracking-tight">25:00</div>
+          <span id="focusLockStatus" class="text-[10px] font-bold uppercase tracking-wider mt-1.5" style="color: var(--text-muted);">Deep Work</span>
+        </div>
+      </div>
+
+      <p class="text-xs px-4" style="color: var(--text-muted);">
+        Notifications &amp; tabs are tucked away so you stay present.
+      </p>
+
+      <div class="flex flex-wrap items-center justify-center gap-2.5 w-full">
+        <button id="focusLockPauseBtn" onclick="toggleTimer()" class="btn-liquid-primary px-6 py-3 text-sm">Pause</button>
+        <button onclick="resetTimer()" class="btn-liquid-glass px-5 py-3 text-sm">Reset</button>
+        <button onclick="exitFocusLock()" class="btn-liquid-glass px-5 py-3 text-sm">Unlock</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- iOS Dynamic Island Toast Banner -->
+  <div id="toastBanner" class="fixed top-14 left-1/2 -translate-x-1/2 z-50 hidden dynamic-island-pill px-4 py-2 flex items-center gap-2 shadow-2xl max-w-[90vw]">
+    <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
+    <span id="toastText" class="text-xs font-semibold truncate">Saved</span>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- iPHONE SHELL CONTAINER (100dvh, centered max-w-[480px])               -->
+  <!-- ===================================================================== -->
+  <div class="relative z-10 max-w-[480px] mx-auto min-h-[100dvh] flex flex-col pb-28">
+    <!-- Top iOS Header + Dynamic Island Live Activity -->
+    <header class="ios-top-chrome px-4 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2 min-w-0">
+        <div class="w-8 h-8 rounded-[11px] bg-gradient-to-br from-[#1b4332] to-[#40916c] flex items-center justify-center text-white font-editorial font-bold text-sm shadow">Z</div>
+        <div class="truncate">
+          <h1 id="iosHeaderTitle" class="text-base font-extrabold tracking-tight leading-none">Zencutry</h1>
+          <p class="text-[10px] font-semibold mt-0.5" style="color: var(--text-muted);">Zenn Sanctuary</p>
+        </div>
+      </div>
+
+      <!-- Dynamic Island Live Activity Pill (Tap to open Focus Timer & Soundscape Sheet) -->
+      <button id="dynamicIslandBtn" onclick="openSheet('timerSheet')" class="dynamic-island-pill px-3.5 py-1.5 flex items-center gap-2 text-xs font-bold cursor-pointer active:scale-95">
+        <span id="islandDot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
+        <span id="islandClock" class="tabular-nums">25:00</span>
+        <span id="islandLabel" class="text-[10px] text-emerald-200/90 max-w-[74px] truncate">Focus</span>
+      </button>
+
+      <!-- Quick Controls: VARAFLOWER AI & Settings -->
+      <div class="flex items-center gap-1.5">
+        <button onclick="openSheet('assistantSheet')" title="VARAFLOWER AI" class="btn-liquid-glass !p-2 rounded-full">
+          <svg class="w-4 h-4" style="color: var(--accent-highlight);" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3l1.8 4.4L18.2 9l-4.4 1.8L12 15.2l-1.8-4.4L5.8 9l4.4-1.8L12 3zm6.5 11l.9 2.2 2.2.9-2.2.9-.9 2.2-.9-2.2-2.2-.9 2.2-.9.9-2.2z"/></svg>
+        </button>
+        <button onclick="openSheet('settingsSheet')" title="Settings" class="btn-liquid-glass !p-2 rounded-full">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><circle cx="12" cy="12" r="3"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Scrollable iPhone Viewport -->
+    <main class="flex-1 px-4 pt-2 flex flex-col gap-4">
+      <!-- ================================================================= -->
+      <!-- VIEW 1: ZENCUTRY HOME                                             -->
+      <!-- ================================================================= -->
+      <section id="view-zencutry" class="flex flex-col gap-4 view-anim">
+        <div class="ios-hero-banner p-5 flex flex-col gap-3">
+          <div class="flex items-center justify-between">
+            <span class="px-2.5 py-0.5 rounded-full bg-white/18 text-[10px] font-bold uppercase tracking-wider">Zencutry</span>
+            <button onclick="openSheet('timerSheet')" class="px-3 py-1 rounded-full bg-white/18 text-[11px] font-bold backdrop-blur-md">Focus Timer →</button>
+          </div>
+          <div>
+            <h2 class="font-editorial text-2xl font-bold leading-tight">Study &amp; Studio Sanctuary</h2>
+            <p class="text-xs text-emerald-100/90 mt-1">Track subjects, past-paper marks, and projects in Liquid Glass.</p>
+          </div>
+          <div class="flex gap-2 pt-1">
+            <button onclick="openPaperModal()" class="flex-1 bg-white text-[#1b4332] font-bold text-xs py-2.5 px-3 rounded-full shadow-md active:scale-95 transition">+ Log Paper</button>
+            <button id="homeNewProjectBtn" onclick="openProjectModal()" class="flex-1 bg-white/18 border border-white/30 text-white font-semibold text-xs py-2.5 px-3 rounded-full active:scale-95 transition">+ Project</button>
+          </div>
+        </div>
+
+        <!-- 2x2 iOS Liquid Glass KPI Grid -->
+        <div id="homeKpiGrid" class="grid grid-cols-2 gap-3">
+          <div class="liquid-glass p-4">
+            <p class="text-[10px] font-bold uppercase tracking-wider" style="color: var(--text-muted);">Study Time</p>
+            <p id="kpiStudyTime" class="text-2xl font-extrabold mt-1">0h 0m</p>
+          </div>
+          <div class="liquid-glass p-4">
+            <p class="text-[10px] font-bold uppercase tracking-wider" style="color: var(--text-muted);">Papers Done</p>
+            <p id="kpiPapersCount" class="text-2xl font-extrabold mt-1">0</p>
+          </div>
+          <div class="liquid-glass p-4">
+            <p class="text-[10px] font-bold uppercase tracking-wider" style="color: var(--text-muted);">Avg Score</p>
+            <p id="kpiAvgScore" class="text-2xl font-extrabold mt-1">—</p>
+          </div>
+          <div id="kpiFreelanceCard" class="liquid-glass p-4">
+            <p class="text-[10px] font-bold uppercase tracking-wider" style="color: var(--text-muted);">Projects</p>
+            <p id="kpiProjectsCount" class="text-2xl font-extrabold mt-1">0</p>
+          </div>
+        </div>
+
+        <!-- Interactive Charts -->
+        <div class="liquid-glass p-4 flex flex-col gap-2">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-extrabold">Papers by Subject</h3>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full" style="background: var(--accent-soft);">Tap bar</span>
+          </div>
+          <div id="homeBarChart" class="w-full h-[185px]"></div>
+        </div>
+
+        <div class="liquid-glass p-4 flex flex-col gap-2">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-extrabold">Marks Trajectory Map</h3>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full" style="background: var(--accent-soft);">Tap node</span>
+          </div>
+          <div id="homeLineChart" class="w-full h-[185px]"></div>
+        </div>
+
+        <!-- iOS Segmented Control for Weekly / Exams / Revisit -->
+        <div class="liquid-glass p-4 flex flex-col gap-3.5">
+          <div class="ios-segmented">
+            <button class="ios-seg-btn active" data-hometab="weekly" onclick="switchHomeTab('weekly')">Weekly</button>
+            <button class="ios-seg-btn" data-hometab="exams" onclick="switchHomeTab('exams')">Exams</button>
+            <button class="ios-seg-btn" data-hometab="revisit" onclick="switchHomeTab('revisit')">Revisit</button>
+          </div>
+
+          <div id="hometab-weekly" class="flex flex-col gap-3">
+            <div id="weeklyReviewStats" class="grid grid-cols-3 gap-2"></div>
+            <div id="weeklyGradeDist" class="flex flex-wrap gap-1.5"></div>
+          </div>
+
+          <div id="hometab-exams" class="hidden flex-col gap-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold">Syllabus: <span id="syllabusProgressLabel" style="color: var(--accent-highlight);">0%</span></span>
+              <button onclick="openSheet('examSheet')" class="btn-liquid-glass text-[11px] py-1 px-3">+ Exam Date</button>
+            </div>
+            <div class="w-full h-2 rounded-full overflow-hidden" style="background: var(--accent-soft);">
+              <div id="syllabusProgressBar" class="h-full rounded-full transition-all" style="width: 0%; background: var(--accent-highlight);"></div>
+            </div>
+            <div id="examCountdownList" class="flex flex-col gap-2"></div>
+            <div class="flex gap-2 pt-1">
+              <input id="newSyllabusItemInput" type="text" placeholder="Add syllabus topic..." class="zenn-ios-input !py-2 !text-xs" onkeydown="if(event.key==='Enter') addSyllabusItem()" />
+              <button onclick="addSyllabusItem()" class="btn-liquid-primary text-xs shrink-0">Add</button>
+            </div>
+            <div id="syllabusChecklist" class="flex flex-col gap-2 max-h-[150px] overflow-auto"></div>
+          </div>
+
+          <div id="hometab-revisit" class="hidden flex-col gap-2">
+            <div id="homeRevisitQueue" class="flex flex-col gap-2"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- VIEW 2: STUDY VAULT (NOTE TIMER + FILES + RECALL GAME)            -->
+      <!-- ================================================================= -->
+      <section id="view-vault" class="hidden flex-col gap-4 view-anim">
+        <!-- Horizontal Subject Pills -->
+        <div class="liquid-glass p-4 flex flex-col gap-3">
+          <div class="flex items-center justify-between">
+            <h2 class="text-base font-extrabold">Subjects</h2>
+            <span id="vaultSubjectTime" class="text-[11px] font-bold" style="color: var(--accent-highlight);">Notes: 0m 0s</span>
+          </div>
+          <div id="vaultSubjectPills" class="flex gap-2 overflow-x-auto no-scrollbar pb-0.5"></div>
+          <div class="flex gap-2">
+            <input id="newSubjectName" type="text" placeholder="New subject name..." class="zenn-ios-input !py-2 !text-xs" onkeydown="if(event.key==='Enter') addSubject()" />
+            <button onclick="addSubject()" class="btn-liquid-primary text-xs shrink-0">+ Add</button>
+          </div>
+        </div>
+
+        <!-- Vault Mode Segmented Switcher -->
+        <div class="ios-segmented">
+          <button id="vaultTabFilesBtn" onclick="switchVaultMode('files')" class="ios-seg-btn active">Files &amp; Notes</button>
+          <button id="vaultTabGameBtn" onclick="switchVaultMode('game')" class="ios-seg-btn">Flashcard Recall</button>
+        </div>
+
+        <!-- Files & Notes Panel -->
+        <div id="vaultFilesPanel" class="liquid-glass p-4 flex flex-col gap-3">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h3 id="vaultSubjectTitle" class="text-base font-extrabold">Subject</h3>
+              <p class="text-[11px]" style="color: var(--text-muted);">Timer auto-tracks while reading a note.</p>
+            </div>
+            <div class="flex gap-1.5">
+              <label class="btn-liquid-primary text-xs cursor-pointer">
+                <span>+ Note/PDF</span>
+                <input id="vaultFileInput" type="file" multiple accept=".pdf,.png,.jpg,.jpeg,.webp,.txt,.md" class="hidden" onchange="handleVaultFilesUpload(event)" />
+              </label>
+              <button onclick="deleteSelectedSubject()" class="btn-liquid-glass text-xs text-red-600 !px-3">Del</button>
+            </div>
+          </div>
+          <div id="vaultFilesGrid" class="flex flex-col gap-2.5"></div>
+        </div>
+
+        <!-- Flashcard Recall Game Panel -->
+        <div id="vaultGamePanel" class="hidden flex-col gap-3">
+          <div class="grid grid-cols-3 gap-2">
+            <div class="liquid-glass p-3 text-center">
+              <p class="text-[10px] font-bold uppercase" style="color: var(--text-muted);">Session</p>
+              <p id="fcSessionTimer" class="text-base font-extrabold tabular-nums">00:00</p>
+            </div>
+            <div class="liquid-glass p-3 text-center">
+              <p class="text-[10px] font-bold uppercase" style="color: var(--text-muted);">Total Time</p>
+              <p id="fcTotalTime" class="text-base font-extrabold tabular-nums">0m 0s</p>
+            </div>
+            <div class="liquid-glass p-3 text-center">
+              <p class="text-[10px] font-bold uppercase" style="color: var(--text-muted);">Reviewed</p>
+              <p id="fcTotalReviewed" class="text-base font-extrabold tabular-nums">0</p>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between gap-2">
+            <select id="flashcardSubjectFilter" onchange="renderFlashcardsView()" class="zenn-ios-input !py-2 !text-xs flex-1"></select>
+            <button onclick="openFlashcardModal()" class="btn-liquid-primary text-xs shrink-0">+ Card</button>
+          </div>
+
+          <div class="flashcard-scene w-full">
+            <div id="flashcardInner" class="flashcard-inner" onclick="flipActiveFlashcard()">
+              <div class="flashcard-face liquid-glass">
+                <span class="text-[10px] font-bold uppercase tracking-widest mb-2" style="color: var(--accent-highlight);">Tap to Flip</span>
+                <p id="fcFrontText" class="text-lg font-bold leading-snug">Add a flashcard to start.</p>
+              </div>
+              <div class="flashcard-face flashcard-back ios-hero-banner">
+                <span class="text-[10px] font-bold uppercase tracking-widest mb-2 opacity-80">Answer</span>
+                <p id="fcBackText" class="text-base font-semibold leading-relaxed whitespace-pre-wrap"></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2">
+            <button onclick="rateFlashcard('again')" class="btn-liquid-glass text-red-600 text-xs">Again (10m)</button>
+            <button onclick="rateFlashcard('good')" class="btn-liquid-glass text-xs">Good (1d)</button>
+            <button onclick="rateFlashcard('easy')" class="btn-liquid-primary text-xs">Easy (4d)</button>
+          </div>
+
+          <div class="liquid-glass p-3.5 flex flex-col gap-2">
+            <div class="flex justify-between text-[11px] font-bold" style="color: var(--text-muted);">
+              <span>Deck</span>
+              <span id="fcDueLabel">0 due</span>
+            </div>
+            <div id="flashcardsDeckList" class="flex flex-col gap-1.5 max-h-[140px] overflow-auto"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- VIEW 3: PAPER STATS & MAP                                         -->
+      <!-- ================================================================= -->
+      <section id="view-papers" class="hidden flex-col gap-4 view-anim">
+        <div class="liquid-glass p-4 flex items-center justify-between gap-2">
+          <select id="paperSubjectFilter" onchange="renderPapersView()" class="zenn-ios-input !py-2 !text-xs flex-1"></select>
+          <button onclick="openPaperModal()" class="btn-liquid-primary text-xs shrink-0">+ Paper</button>
+        </div>
+
+        <div class="liquid-glass p-4">
+          <h3 class="text-sm font-extrabold mb-1">Marks Trajectory</h3>
+          <div id="papersLineChart" class="w-full h-[180px]"></div>
+        </div>
+
+        <div class="liquid-glass p-4 flex flex-col gap-2.5">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-extrabold">Past Paper Log</h3>
+            <span id="papersFilteredSummary" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full" style="background: var(--accent-soft);">0</span>
+          </div>
+          <div id="papersLogList" class="flex flex-col gap-2.5"></div>
+        </div>
+
+        <details class="liquid-glass p-4">
+          <summary class="cursor-pointer font-extrabold text-xs select-none">Grade-Boundary Simulator (A 75+ • B 50+ • C 32+ • S 20+)</summary>
+          <div id="gradeBoundaryGrid" class="flex flex-col gap-2 mt-3"></div>
+        </details>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- VIEW 4: FREELANCE SHOWCASE                                        -->
+      <!-- ================================================================= -->
+      <section id="view-freelance" class="hidden flex-col gap-4 view-anim">
+        <div class="liquid-glass p-4 flex flex-col gap-3">
+          <div class="flex items-center justify-between">
+            <h2 class="text-base font-extrabold">Studio Projects</h2>
+            <button onclick="openProjectModal()" class="btn-liquid-primary text-xs">+ Project</button>
+          </div>
+          <div id="freelanceProjectPills" class="flex gap-2 overflow-x-auto no-scrollbar pb-0.5"></div>
+        </div>
+
+        <div class="liquid-glass p-4 flex flex-col gap-3.5">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <h3 id="projDetailTitle" class="text-lg font-extrabold leading-tight">Project</h3>
+              <p id="projDetailMeta" class="text-xs font-semibold mt-0.5" style="color: var(--accent-highlight);"></p>
+            </div>
+            <button id="caseStudyToggleBtn" onclick="toggleCaseStudyMode()" class="btn-liquid-glass text-[11px] py-1 px-3 shrink-0">Case: OFF</button>
+          </div>
+
+          <div id="projPipelineBar" class="ios-segmented"></div>
+          <div id="projFinanceStrip" class="flex flex-wrap gap-1.5 text-[11px] font-bold"></div>
+          <p id="projDetailNotes" class="text-xs leading-relaxed" style="color: var(--text-secondary);"></p>
+
+          <div class="flex flex-wrap gap-2">
+            <label class="btn-liquid-primary text-xs cursor-pointer flex-1">
+              <span>+ Add Media</span>
+              <input id="showcaseMediaInput" type="file" multiple accept="image/*,video/*,.pdf" class="hidden" onchange="handleShowcaseUpload(event)" />
+            </label>
+            <button id="quoteBtn" onclick="openQuoteModal()" class="btn-liquid-glass text-xs">Quote</button>
+            <button id="deleteProjBtn" onclick="deleteSelectedProject()" class="btn-liquid-glass text-xs text-red-600">Delete</button>
+          </div>
+
+          <div id="showcaseGalleryGrid" class="grid grid-cols-2 gap-2.5 pt-1"></div>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- VIEW 5: USER PROFILE & 100-MEDAL ACHIEVEMENTS                     -->
+      <!-- ================================================================= -->
+      <section id="view-user" class="hidden flex-col gap-4 view-anim">
+        <div class="liquid-glass p-4 flex flex-col gap-4">
+          <div id="userBannerPreview" class="relative min-h-[146px] rounded-[22px] p-4 flex flex-col justify-end text-white overflow-hidden" style="background: linear-gradient(135deg, #1b4332 0%, #2d6a4f 58%, #52b788 100%);">
+            <img id="userBannerImg" alt="Banner" class="hidden absolute inset-0 w-full h-full object-cover" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/25 to-transparent"></div>
+            <div class="relative z-10 flex items-end gap-3">
+              <div id="userAvatarBadge" class="w-14 h-14 rounded-2xl bg-white/20 backdrop-blur-md border border-white/40 flex items-center justify-center font-editorial text-xl font-bold shrink-0">ZN</div>
+              <div class="min-w-0 flex-1">
+                <span id="userTitleTag" class="inline-block text-[9px] font-extrabold uppercase tracking-widest px-2 py-0.5 rounded-full bg-white/20 mb-1">Forest Initiate</span>
+                <h2 id="userDisplayName" class="font-editorial text-xl font-bold truncate">Scholar Name</h2>
+                <p id="userDisplayBio" class="text-[11px] text-emerald-100/90 line-clamp-2"></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between text-xs font-bold">
+            <span id="userWorkWindowPill" class="px-3 py-1 rounded-full" style="background: var(--accent-soft);">Work: 18:00 – 22:30</span>
+            <span id="userMedalSummaryPill" class="px-3 py-1 rounded-full text-white" style="background: var(--accent-primary);">0 / 100 Medals</span>
+          </div>
+
+          <!-- First-time Setup Form (Hides after first save) -->
+          <div id="userSetupFormCard" class="flex flex-col gap-2.5 pt-2 border-t" style="border-color: var(--input-border);">
+            <p class="text-[11px] font-bold uppercase tracking-wider" style="color: var(--accent-highlight);">First-Time Profile Setup</p>
+            <input id="setupNameInput" type="text" placeholder="Your name" class="zenn-ios-input !py-2 !text-sm" />
+            <input id="setupRoleInput" type="text" placeholder="Role / Title (e.g. A/L Scholar)" class="zenn-ios-input !py-2 !text-sm" />
+            <input id="setupWorkTimeInput" type="text" placeholder="Work Window (e.g. 18:00 – 22:30)" class="zenn-ios-input !py-2 !text-sm" />
+            <textarea id="setupBioInput" rows="2" placeholder="Your study goal or bio..." class="zenn-ios-input !py-2 !text-sm"></textarea>
+            <button onclick="completeInitialProfileSetup()" class="btn-liquid-primary w-full py-2.5">Save Profile</button>
+          </div>
+
+          <div id="userEditInSettingsHint" class="hidden items-center justify-between text-xs pt-1">
+            <span style="color: var(--text-muted);">Edit profile anytime in Settings.</span>
+            <button onclick="openSheet('settingsSheet')" class="btn-liquid-glass text-xs py-1 px-3">Edit Profile</button>
+          </div>
+        </div>
+
+        <!-- 100-Medal Vault -->
+        <div class="liquid-glass p-4 flex flex-col gap-3">
+          <div>
+            <h3 class="font-editorial text-lg font-bold">100 Study Medals</h3>
+            <p id="achievementProgressText" class="text-[11px]" style="color: var(--text-muted);">0 of 100 unlocked.</p>
+          </div>
+          <div class="w-full h-2 rounded-full overflow-hidden" style="background: var(--accent-soft);">
+            <div id="achievementProgressBar" class="h-full rounded-full transition-all" style="width: 0%; background: var(--accent-highlight);"></div>
+          </div>
+
+          <div id="achievementCategoryTabs" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+            <button class="ios-seg-btn active shrink-0 !px-3" data-acat="all" onclick="setAchievementCategory('all')">All (100)</button>
+            <button class="ios-seg-btn shrink-0 !px-3" data-acat="unlocked" onclick="setAchievementCategory('unlocked')">Unlocked</button>
+            <button class="ios-seg-btn shrink-0 !px-3" data-acat="hours" onclick="setAchievementCategory('hours')">Hours</button>
+            <button class="ios-seg-btn shrink-0 !px-3" data-acat="papers" onclick="setAchievementCategory('papers')">Papers</button>
+            <button class="ios-seg-btn shrink-0 !px-3" data-acat="grades" onclick="setAchievementCategory('grades')">Grades</button>
+            <button class="ios-seg-btn shrink-0 !px-3" data-acat="vault" onclick="setAchievementCategory('vault')">Vault</button>
+            <button class="ios-seg-btn shrink-0 !px-3" data-acat="milestones" onclick="setAchievementCategory('milestones')">Stages</button>
+          </div>
+
+          <input id="achievementSearchInput" type="text" placeholder="Search medals..." class="zenn-ios-input !py-2 !text-xs" oninput="renderAchievementsVault()" />
+          <div id="achievementsGrid" class="grid grid-cols-1 gap-2.5 max-h-[420px] overflow-auto"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- FLOATING iOS 26 LIQUID GLASS BOTTOM TAB BAR                           -->
+  <!-- ===================================================================== -->
+  <nav id="iosBottomTabDock" class="ios-tab-dock flex items-center" aria-label="Main Navigation">
+    <div id="tabGlassIndicator"></div>
+    <button class="ios-tab-btn active" data-view="zencutry" onclick="switchView('zencutry')">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l9-9 9 9M5 10v10a1 1 0 001 1h4v-6h4v6h4a1 1 0 001-1V10"/></svg>
+      <span class="tab-label">Home</span>
+    </button>
+    <button class="ios-tab-btn" data-view="vault" onclick="switchView('vault')">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+      <span class="tab-label">Vault</span>
+    </button>
+    <button class="ios-tab-btn" data-view="papers" onclick="switchView('papers')">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+      <span class="tab-label">Papers</span>
+    </button>
+    <button id="navFreelanceBtn" class="ios-tab-btn" data-view="freelance" onclick="switchView('freelance')">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+      <span class="tab-label">Studio</span>
+    </button>
+    <button class="ios-tab-btn" data-view="user" onclick="switchView('user')">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+      <span class="tab-label">Medals</span>
+    </button>
+  </nav>
+
+  <!-- ===================================================================== -->
+  <!-- iOS BOTTOM SHEETS (TIMER, SETTINGS, ASSISTANT, MODALS, VIEWER)        -->
+  <!-- ===================================================================== -->
+
+  <!-- 1. Focus Timer & Ambient Soundscape Bottom Sheet -->
+  <div id="timerSheet" class="ios-sheet-backdrop" onclick="if(event.target===this) closeSheet('timerSheet')">
+    <div class="ios-sheet-panel flex flex-col gap-4">
+      <div class="ios-grabber"></div>
+      <div class="flex items-center justify-between">
+        <h3 class="font-editorial text-xl font-bold">Focus &amp; Soundscape</h3>
+        <button onclick="closeSheet('timerSheet')" class="btn-liquid-glass text-xs !py-1 !px-3">Done</button>
+      </div>
+
+      <div class="liquid-card-inner p-4 flex flex-col items-center gap-3">
+        <div class="flex gap-2">
+          <button onclick="setTimerPreset(15)" class="btn-liquid-glass text-xs !py-1 !px-3">15m</button>
+          <button onclick="setTimerPreset(25)" class="btn-liquid-glass text-xs !py-1 !px-3">25m</button>
+          <button onclick="setTimerPreset(50)" class="btn-liquid-glass text-xs !py-1 !px-3">50m</button>
+        </div>
+        <select id="timerSubjectSelect" class="zenn-ios-input !py-2 !text-xs"></select>
+        <div id="timerClock" class="text-5xl font-extrabold tabular-nums tracking-tight py-1">25:00</div>
+        <div class="grid grid-cols-3 gap-2 w-full">
+          <button id="timerToggleBtn" onclick="toggleTimer()" class="btn-liquid-primary col-span-2">Start &amp; Lock</button>
+          <button onclick="resetTimer()" class="btn-liquid-glass">Reset</button>
+        </div>
+        <button onclick="quickLogTimerSubject(15)" class="btn-liquid-glass w-full text-xs">+ Log 15m Study Immediately</button>
+      </div>
+
+      <div class="liquid-card-inner p-4 flex flex-col gap-2.5">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-extrabold">Ambient Soundscape</span>
+          <button id="ambientMuteBtn" onclick="toggleAmbientMute()" class="btn-liquid-primary text-xs !py-1 !px-3">Enable Audio</button>
+        </div>
+        <label class="flex items-center justify-between gap-3 text-xs font-semibold"><span class="w-12">Rain</span><input id="mixRain" type="range" min="0" max="100" value="0" oninput="updateAmbientMix()" class="flex-1 accent-[#2d6a4f]" /></label>
+        <label class="flex items-center justify-between gap-3 text-xs font-semibold"><span class="w-12">Wind</span><input id="mixWind" type="range" min="0" max="100" value="0" oninput="updateAmbientMix()" class="flex-1 accent-[#2d6a4f]" /></label>
+        <label class="flex items-center justify-between gap-3 text-xs font-semibold"><span class="w-12">Brown</span><input id="mixBrown" type="range" min="0" max="100" value="0" oninput="updateAmbientMix()" class="flex-1 accent-[#2d6a4f]" /></label>
+        <label class="flex items-center justify-between text-xs font-semibold pt-1">
+          <span>Completion Chime</span>
+          <input id="settingChimeToggle" type="checkbox" checked onchange="updateChimeSetting()" class="accent-[#2d6a4f]" />
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Settings & Profile Bottom Sheet -->
+  <div id="settingsSheet" class="ios-sheet-backdrop" onclick="if(event.target===this) closeSheet('settingsSheet')">
+    <div class="ios-sheet-panel flex flex-col gap-4">
+      <div class="ios-grabber"></div>
+      <div class="flex items-center justify-between">
+        <h3 class="font-editorial text-xl font-bold">iOS Settings</h3>
+        <button onclick="closeSheet('settingsSheet')" class="btn-liquid-glass text-xs !py-1 !px-3">Done</button>
+      </div>
+
+      <!-- Liquid Glass Appearance (iOS 26 Clear vs Tinted) -->
+      <div class="liquid-card-inner p-4 flex flex-col gap-3">
+        <div class="flex items-center justify-between">
+          <div>
+            <p class="text-sm font-bold">Liquid Glass Style</p>
+            <p class="text-[11px]" style="color: var(--text-muted);">Clear refracts background; Tinted adds opacity.</p>
+          </div>
+        </div>
+        <div class="ios-segmented">
+          <button id="glassClearBtn" onclick="setGlassStyle('clear')" class="ios-seg-btn active">Clear Glass</button>
+          <button id="glassTintedBtn" onclick="setGlassStyle('tinted')" class="ios-seg-btn">Tinted Glass</button>
+        </div>
+
+        <div class="flex items-center justify-between pt-2 border-t" style="border-color: var(--input-border);">
+          <div>
+            <p class="text-sm font-bold">Show Freelance Studio</p>
+            <p class="text-[11px]" style="color: var(--text-muted);">Show Studio tab in bottom dock.</p>
+          </div>
+          <label class="ios-switch">
+            <input id="settingFreelanceToggle" type="checkbox" checked onchange="updateFreelanceVisibilitySetting()" />
+            <span class="ios-slider"></span>
+          </label>
+        </div>
+
+        <div class="flex items-center justify-between pt-2 border-t" style="border-color: var(--input-border);">
+          <div>
+            <p class="text-sm font-bold">Motion Specular Tilt</p>
+            <p class="text-[11px]" style="color: var(--text-muted);">Shift glass reflections as you tilt iPhone.</p>
+          </div>
+          <button onclick="requestGyroPermission()" class="btn-liquid-glass text-xs !py-1.5 !px-3">Enable Gyro</button>
+        </div>
+      </div>
+
+      <!-- 12 Sanctuary Themes -->
+      <div class="liquid-card-inner p-4 flex flex-col gap-3">
+        <p class="text-xs font-extrabold uppercase tracking-wider" style="color: var(--text-muted);">Light Themes (6)</p>
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" class="theme-pill" data-theme-val="light" onclick="setTheme('light')"><span class="swatch" style="background: linear-gradient(135deg,#dff2e7,#1b4332)"></span>Forest Daylight</button>
+          <button type="button" class="theme-pill" data-theme-val="matcha" onclick="setTheme('matcha')"><span class="swatch" style="background: linear-gradient(135deg,#ebf3e2,#466637)"></span>Matcha Mist</button>
+          <button type="button" class="theme-pill" data-theme-val="linen" onclick="setTheme('linen')"><span class="swatch" style="background: linear-gradient(135deg,#f4ede3,#664a31)"></span>Linen Paper</button>
+          <button type="button" class="theme-pill" data-theme-val="sky" onclick="setTheme('sky')"><span class="swatch" style="background: linear-gradient(135deg,#dff0fc,#1a5686)"></span>Morning Sky</button>
+          <button type="button" class="theme-pill" data-theme-val="rose" onclick="setTheme('rose')"><span class="swatch" style="background: linear-gradient(135deg,#f9eaee,#8a3950)"></span>Rose Clay</button>
+          <button type="button" class="theme-pill" data-theme-val="sand" onclick="setTheme('sand')"><span class="swatch" style="background: linear-gradient(135deg,#f7eed8,#875816)"></span>Golden Sand</button>
+        </div>
+        <p class="text-xs font-extrabold uppercase tracking-wider pt-1" style="color: var(--text-muted);">Dark Themes (6)</p>
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" class="theme-pill" data-theme-val="dark" onclick="setTheme('dark')"><span class="swatch" style="background: linear-gradient(135deg,#06130e,#40916c)"></span>Dark Forest</button>
+          <button type="button" class="theme-pill" data-theme-val="dusk" onclick="setTheme('dusk')"><span class="swatch" style="background: linear-gradient(135deg,#0b1b1f,#35837f)"></span>Canopy Dusk</button>
+          <button type="button" class="theme-pill" data-theme-val="noir" onclick="setTheme('noir')"><span class="swatch" style="background: linear-gradient(135deg,#020605,#10b981)"></span>Rainforest Noir</button>
+          <button type="button" class="theme-pill" data-theme-val="ocean" onclick="setTheme('ocean')"><span class="swatch" style="background: linear-gradient(135deg,#061121,#3b82f6)"></span>Midnight Ocean</button>
+          <button type="button" class="theme-pill" data-theme-val="ember" onclick="setTheme('ember')"><span class="swatch" style="background: linear-gradient(135deg,#140f0e,#d97706)"></span>Ember Slate</button>
+          <button type="button" class="theme-pill" data-theme-val="plum" onclick="setTheme('plum')"><span class="swatch" style="background: linear-gradient(135deg,#120b18,#9333ea)"></span>Velvet Plum</button>
+        </div>
+      </div>
+
+      <!-- Profile Editor in Settings -->
+      <div class="liquid-card-inner p-4 flex flex-col gap-2.5">
+        <p class="text-xs font-extrabold uppercase tracking-wider" style="color: var(--text-muted);">Profile</p>
+        <input id="profileNameInput" type="text" placeholder="Name" class="zenn-ios-input !py-2 !text-sm" oninput="saveProfileFromInputs()" />
+        <input id="profileRoleInput" type="text" placeholder="Role / Title" class="zenn-ios-input !py-2 !text-sm" oninput="saveProfileFromInputs()" />
+        <input id="profileWorkTimeInput" type="text" placeholder="Work Window" class="zenn-ios-input !py-2 !text-sm" oninput="saveProfileFromInputs()" />
+        <textarea id="profileBioInput" rows="2" placeholder="Bio..." class="zenn-ios-input !py-2 !text-sm" oninput="saveProfileFromInputs()"></textarea>
+        <div class="flex gap-2">
+          <select id="profileBannerPreset" class="zenn-ios-input !py-2 !text-xs flex-1" onchange="saveProfileFromInputs()">
+            <option value="emerald">Emerald Canopy</option>
+            <option value="moss">Matcha Ridge</option>
+            <option value="dusk">Teal Dusk</option>
+            <option value="noir">Obsidian Fern</option>
+            <option value="custom">Uploaded Image</option>
+          </select>
+          <label class="btn-liquid-glass text-xs cursor-pointer shrink-0">
+            <span>Banner Photo</span>
+            <input id="profileBannerFile" type="file" accept="image/*" class="hidden" onchange="handleProfileBannerUpload(event)" />
+          </label>
+        </div>
+      </div>
+
+      <!-- Backup & Reset -->
+      <div class="liquid-card-inner p-4 flex flex-wrap gap-2">
+        <button onclick="exportLocalJson()" class="btn-liquid-primary text-xs flex-1">Export JSON</button>
+        <label class="btn-liquid-glass text-xs cursor-pointer flex-1">
+          <span>Import JSON</span>
+          <input type="file" accept=".json" class="hidden" onchange="importLocalJson(event)" />
+        </label>
+        <button onclick="resetDemoData()" class="btn-liquid-glass text-xs text-red-600 w-full">Reset Demo Data</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. VARAFLOWER AI Bottom Sheet -->
+  <div id="assistantSheet" class="ios-sheet-backdrop" onclick="if(event.target===this) closeSheet('assistantSheet')">
+    <div class="ios-sheet-panel flex flex-col gap-3">
+      <div class="ios-grabber"></div>
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="font-editorial text-lg font-bold">VARAFLOWER</h3>
+          <p class="text-[11px]" style="color: var(--text-muted);">Quick natural commands for your sanctuary</p>
+        </div>
+        <button onclick="closeSheet('assistantSheet')" class="btn-liquid-glass text-xs !py-1 !px-3">Close</button>
+      </div>
+      <div class="flex gap-1.5 overflow-x-auto no-scrollbar">
+        <button onclick="runAssistantPrompt('summary')" class="btn-liquid-glass text-xs shrink-0 !py-1.5 !px-3">Grade Summary</button>
+        <button onclick="runAssistantPrompt('log 30m physics')" class="btn-liquid-glass text-xs shrink-0 !py-1.5 !px-3">+30m Physics</button>
+        <button onclick="runAssistantPrompt('start 25m timer')" class="btn-liquid-glass text-xs shrink-0 !py-1.5 !px-3">Start 25m</button>
+        <button onclick="runAssistantPrompt('theme ocean')" class="btn-liquid-glass text-xs shrink-0 !py-1.5 !px-3">Ocean Theme</button>
+      </div>
+      <div id="assistantMessages" class="flex flex-col gap-2 max-h-[220px] overflow-y-auto p-1 text-xs"></div>
+      <form onsubmit="handleAssistantSubmit(event)" class="flex gap-2">
+        <input id="assistantInput" type="text" placeholder="e.g. add paper math 84/100..." class="zenn-ios-input !py-2.5 !text-sm" />
+        <button type="submit" class="btn-liquid-primary text-xs shrink-0">Run</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 4. Log / Edit Past Paper Sheet -->
+  <div id="paperSheet" class="ios-sheet-backdrop" onclick="if(event.target===this) closeSheet('paperSheet')">
+    <div class="ios-sheet-panel flex flex-col gap-3.5">
+      <div class="ios-grabber"></div>
+      <div class="flex items-center justify-between">
+        <h3 id="paperModalHeading" class="font-editorial text-lg font-bold">Log Past Paper</h3>
+        <button onclick="closeSheet('paperSheet')" class="btn-liquid-glass text-xs !py-1 !px-3">Cancel</button>
+      </div>
+      <select id="modalPaperSubject" class="zenn-ios-input"></select>
+      <input id="modalPaperTitle" type="text" placeholder="Paper Title (e.g. 2024 Past Paper II)" class="zenn-ios-input" />
+      <div class="grid grid-cols-2 gap-2.5">
+        <div><label class="text-[11px] font-bold block mb-1">Marks</label><input id="modalPaperMarks" type="number" value="78" oninput="updateLiveGradePreview()" class="zenn-ios-input" /></div>
+        <div><label class="text-[11px] font-bold block mb-1">Total</label><input id="modalPaperMax" type="number" value="100" oninput="updateLiveGradePreview()" class="zenn-ios-input" /></div>
+      </div>
+      <div class="flex items-center justify-between text-xs font-bold px-3.5 py-2.5 rounded-2xl" style="background: var(--accent-soft);">
+        <span>Auto Grade</span>
+        <span id="liveGradePreview" class="grade-badge grade-A">A (78%)</span>
+      </div>
+      <input id="modalPaperDate" type="date" class="zenn-ios-input" />
+      <input id="modalPaperTopics" type="text" placeholder="Weak topics (comma-separated)" class="zenn-ios-input" />
+      <div>
+        <input id="modalPaperFile" type="file" accept=".pdf,image/*" class="zenn-ios-input !text-xs !py-2" />
+        <p id="modalPaperFileHint" class="text-[11px] mt-1" style="color: var(--text-muted);">Optional — attach PDF now or later.</p>
+      </div>
+      <button id="paperModalSaveBtn" onclick="saveNewPaper()" class="btn-liquid-primary w-full py-3">Save Paper</button>
+    </div>
+  </div>
+
+  <!-- 5. New Project Sheet -->
+  <div id="projectSheet" class="ios-sheet-backdrop" onclick="if(event.target===this) closeSheet('projectSheet')">
+    <div class="ios-sheet-panel flex flex-col gap-3">
+      <div class="ios-grabber"></div>
+      <div class="flex items-center justify-between">
+        <h3 class="font-editorial text-lg font-bold">New Studio Project</h3>
+        <button onclick="closeSheet('projectSheet')" class="btn-liquid-glass text-xs !py-1 !px-3">Cancel</button>
+      </div>
+      <input id="modalProjTitle" type="text" placeholder="Project Title" class="zenn-ios-input" />
+      <input id="modalProjClient" type="text" placeholder="Client / Brand" class="zenn-ios-input" />
+      <div class="grid grid-cols-2 gap-2">
+        <input id="modalProjBudget" type="text" value="$350" placeholder="Total $" class="zenn-ios-input" />
+        <input id="modalProjDeposit" type="text" value="$100" placeholder="Deposit $" class="zenn-ios-input" />
+      </div>
+      <select id="modalProjStatus" class="zenn-ios-input">
+        <option value="Inquiry">Inquiry</option>
+        <option value="Draft">Draft</option>
+        <option value="Revision">Revision</option>
+        <option value="Delivered">Delivered</option>
+      </select>
+      <input id="modalProjDeadline" type="date" class="zenn-ios-input" />
+      <textarea id="modalProjNotes" rows="2" placeholder="Deliverables & brief..." class="zenn-ios-input"></textarea>
+      <button onclick="saveNewProject()" class="btn-liquid-primary w-full py-3">Create Project</button>
+    </div>
+  </div>
+
+  <!-- 6. Flashcard & Exam Sheets -->
+  <div id="flashcardSheet" class="ios-sheet-backdrop" onclick="if(event.target===this) closeSheet('flashcardSheet')">
+    <div class="ios-sheet-panel flex flex-col gap-3">
+      <div class="ios-grabber"></div>
+      <h3 class="font-editorial text-lg font-bold">New Flashcard</h3>
+      <select id="fcModalSubject" class="zenn-ios-input"></select>
+      <textarea id="fcModalFront" rows="2" placeholder="Front prompt / formula..." class="zenn-ios-input"></textarea>
+      <textarea id="fcModalBack" rows="3" placeholder="Back answer..." class="zenn-ios-input"></textarea>
+      <button onclick="saveFlashcard()" class="btn-liquid-primary w-full py-3">Save Card</button>
+    </div>
+  </div>
+
+  <div id="examSheet" class="ios-sheet-backdrop" onclick="if(event.target===this) closeSheet('examSheet')">
+    <div class="ios-sheet-panel flex flex-col gap-3">
+      <div class="ios-grabber"></div>
+      <h3 class="font-editorial text-lg font-bold">Add Exam Date</h3>
+      <input id="examModalTitle" type="text" placeholder="Exam title" class="zenn-ios-input" />
+      <input id="examModalDate" type="date" class="zenn-ios-input" />
+      <button onclick="saveExamDate()" class="btn-liquid-primary w-full py-3">Add Exam</button>
+    </div>
+  </div>
+
+  <!-- 7. Media / PDF Viewer Sheet with Live Note-Reading Timer -->
+  <div id="mediaViewerSheet" class="ios-sheet-backdrop" onclick="if(event.target===this) closeMediaViewer()">
+    <div class="ios-sheet-panel !max-h-[94dvh] flex flex-col gap-3">
+      <div class="ios-grabber"></div>
+      <div class="flex items-center justify-between gap-2">
+        <div class="min-w-0">
+          <h3 id="viewerTitle" class="text-sm font-extrabold truncate">Preview</h3>
+          <p id="viewerMeta" class="text-[11px] truncate" style="color: var(--text-muted);"></p>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <span id="viewerSessionTimerBadge" class="hidden items-center gap-1 px-2.5 py-1 rounded-full text-xs font-extrabold tabular-nums" style="background: var(--accent-soft); color: var(--accent-highlight);">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+            <span id="viewerSessionTimerText">00:00</span>
+          </span>
+          <button onclick="closeMediaViewer()" class="btn-liquid-glass text-xs !py-1 !px-3">Done</button>
+        </div>
+      </div>
+
+      <div id="viewerAnnoToolbar" class="hidden flex-wrap items-center gap-1.5">
+        <button onclick="setAnnoTool('pointer')" data-tool="pointer" class="anno-tool-btn btn-liquid-primary text-xs !py-1 !px-2.5">Read</button>
+        <button onclick="setAnnoTool('highlight')" data-tool="highlight" class="anno-tool-btn btn-liquid-glass text-xs !py-1 !px-2.5">Highlight</button>
+        <button onclick="setAnnoTool('sticky')" data-tool="sticky" class="anno-tool-btn btn-liquid-glass text-xs !py-1 !px-2.5">Sticky</button>
+        <button onclick="undoAnnotation()" class="btn-liquid-glass text-xs !py-1 !px-2.5">Undo</button>
+      </div>
+
+      <div id="viewerStageWrapper" class="relative w-full min-h-[280px] max-h-[58vh] rounded-2xl overflow-hidden bg-black/20">
+        <div id="viewerStage" class="w-full h-full flex items-center justify-center"></div>
+        <div id="viewerAnnoOverlay" class="absolute inset-0 z-20 pointer-events-none"></div>
+      </div>
+
+      <div id="viewerShowcaseExtras" class="hidden flex-col gap-2">
+        <div id="viewerBeforeControl" class="hidden items-center justify-between gap-2">
+          <span class="text-[11px] font-semibold" style="color: var(--text-muted);">Compare draft:</span>
+          <label class="btn-liquid-glass text-xs !py-1 !px-3 cursor-pointer"><span>+ Before Draft</span><input id="beforeImageInput" type="file" accept="image/*" class="hidden" onchange="handleBeforeImageUpload(event)" /></label>
+        </div>
+        <div id="viewerVideoNotesPanel" class="hidden flex-col gap-2">
+          <div class="flex gap-2">
+            <input id="videoNoteInput" type="text" placeholder="Note at current timestamp..." class="zenn-ios-input !py-2 !text-xs" />
+            <button onclick="addVideoTimestampNote()" class="btn-liquid-primary text-xs shrink-0">+ Note</button>
+          </div>
+          <div id="videoNotesList" class="flex flex-wrap gap-1.5"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 8. Quote / Invoice Sheet -->
+  <div id="quoteSheet" class="ios-sheet-backdrop" onclick="if(event.target===this) closeSheet('quoteSheet')">
+    <div id="quoteSheetPrintArea" class="ios-sheet-panel bg-white text-[#122b20] flex flex-col gap-4">
+      <div class="ios-grabber no-print"></div>
+      <div class="flex items-start justify-between border-b border-emerald-900/15 pb-3">
+        <div><h2 class="font-editorial text-xl font-bold">Zenn Studio</h2><p class="text-xs font-semibold text-emerald-700">Quote &amp; Invoice</p></div>
+        <div class="text-right text-xs"><p id="quoteDate" class="font-bold"></p><p id="quoteRef" class="text-emerald-800/70"></p></div>
+      </div>
+      <div class="grid grid-cols-2 gap-3 text-xs">
+        <div><p class="font-bold uppercase text-emerald-800/60">Client</p><p id="quoteClient" class="font-bold text-sm mt-0.5"></p></div>
+        <div><p class="font-bold uppercase text-emerald-800/60">Project</p><p id="quoteProject" class="font-bold text-sm mt-0.5"></p></div>
+      </div>
+      <div class="rounded-2xl p-3.5 bg-emerald-900/5 flex flex-col gap-1.5 text-xs">
+        <div class="flex justify-between"><span>Total</span><strong id="quoteTotal"></strong></div>
+        <div class="flex justify-between"><span>Deposit Paid</span><strong id="quoteDeposit"></strong></div>
+        <div class="flex justify-between pt-1.5 border-t border-emerald-900/15 text-sm font-extrabold text-[#1b4332]"><span>Balance Due</span><span id="quoteBalance"></span></div>
+      </div>
+      <p id="quoteNotes" class="text-xs text-emerald-950/80"></p>
+      <div class="flex gap-2 no-print">
+        <button onclick="closeSheet('quoteSheet')" class="btn-liquid-glass flex-1">Close</button>
+        <button onclick="window.print()" class="btn-liquid-primary flex-1">Print / PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. PERSISTENCE & INDEXEDDB MEDIA STORAGE
+    // =========================================================================
+    const STORAGE_KEY = "zenn_sanctuary_ios_v1";
+    const IDB_NAME = "zenn_ios_media_db";
+    const IDB_STORE = "blobs";
+
+    function openMediaDb() {
+      return new Promise((resolve) => {
+        if (!window.indexedDB) return resolve(null);
+        try {
+          const req = indexedDB.open(IDB_NAME, 1);
+          req.onupgradeneeded = () => {
+            if (!req.result.objectStoreNames.contains(IDB_STORE)) req.result.createObjectStore(IDB_STORE);
+          };
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => resolve(null);
+        } catch (e) { resolve(null); }
+      });
+    }
+    async function idbPutBlob(key, blob) {
+      const db = await openMediaDb();
+      if (!db || !blob) return;
+      await new Promise((res) => {
+        const tx = db.transaction(IDB_STORE, "readwrite");
+        tx.objectStore(IDB_STORE).put(blob, key);
+        tx.oncomplete = () => res();
+        tx.onerror = () => res();
+      });
+    }
+    async function idbGetBlob(key) {
+      const db = await openMediaDb();
+      if (!db) return null;
+      return new Promise((res) => {
+        const tx = db.transaction(IDB_STORE, "readonly");
+        const r = tx.objectStore(IDB_STORE).get(key);
+        r.onsuccess = () => res(r.result || null);
+        r.onerror = () => res(null);
+      });
+    }
+    async function resolveBlobUrl(key, fallbackUrl) {
+      if (fallbackUrl) return fallbackUrl;
+      const blob = await idbGetBlob(key);
+      return blob ? URL.createObjectURL(blob) : null;
+    }
+
+    const THEME_ORDER = ["light", "matcha", "linen", "sky", "rose", "sand", "dark", "dusk", "noir", "ocean", "ember", "plum"];
+
+    const DEFAULT_STATE = {
+      settings: {
+        theme: "light",
+        glassStyle: "clear",
+        showFreelance: true,
+        completionChime: true
+      },
+      profile: {
+        setupComplete: false,
+        name: "Scholar Name",
+        role: "Study Sanctuary Member",
+        workTime: "18:00 – 22:30",
+        bio: "Quietly building mastery across mathematics, sciences, and craft.",
+        bannerPreset: "emerald",
+        bannerUrl: ""
+      },
+      flashcardStats: { totalSeconds: 0, reviewedCount: 0 },
+      annotations: {},
+      flashcards: [
+        { id: "fc_1", subjectId: "sub_math", front: "Integration by Parts formula", back: "∫ u dv = u·v − ∫ v du", nextReview: 0 },
+        { id: "fc_2", subjectId: "sub_phys", front: "Faraday's Law of Induction", back: "ε = −dΦ/dt", nextReview: 0 }
+      ],
+      exams: [
+        { id: "ex_1", title: "Combined Mathematics Paper I", date: "2027-01-28" },
+        { id: "ex_2", title: "Physics Structured & Essay", date: "2027-02-06" }
+      ],
+      syllabus: [
+        { id: "sy_1", text: "Revise Integration by Parts", done: true },
+        { id: "sy_2", text: "Finish Electromagnetism Past Papers", done: false },
+        { id: "sy_3", text: "Practice SQL Joins & Graphs", done: false }
+      ],
+      subjects: [
+        { id: "sub_math", name: "Combined Mathematics", color: "#1b4332", studyMinutes: 215, noteSeconds: 1840, files: [{ id: "f_1", name: "Calculus_Formula_Sheet.txt", type: "text/plain", addedOn: "2026-12-12", contentText: "1. ∫ u dv = uv − ∫ v du\n2. ∫ sec²(x) dx = tan(x) + C" }] },
+        { id: "sub_phys", name: "Physics", color: "#2d6a4f", studyMinutes: 140, noteSeconds: 920, files: [] },
+        { id: "sub_ict", name: "Computer Science", color: "#40916c", studyMinutes: 95, noteSeconds: 450, files: [] }
+      ],
+      papers: [
+        { id: "p_1", subjectId: "sub_math", title: "2022 Past Paper I", marks: 64, maxMarks: 100, date: "2026-12-04", topics: ["Vectors"] },
+        { id: "p_2", subjectId: "sub_phys", title: "2022 Model Paper", marks: 69, maxMarks: 100, date: "2026-12-09", topics: ["Optics"] },
+        { id: "p_3", subjectId: "sub_math", title: "2023 Past Paper I", marks: 74, maxMarks: 100, date: "2026-12-14", topics: ["Integration"] },
+        { id: "p_4", subjectId: "sub_ict", title: "2024 Algorithms Paper", marks: 81, maxMarks: 100, date: "2026-12-18", topics: [] },
+        { id: "p_5", subjectId: "sub_math", title: "2024 Past Paper II", marks: 85, maxMarks: 100, date: "2026-12-22", topics: [] }
+      ],
+      projects: [
+        { id: "proj_1", title: "Botanica Coffee — Brand UI", client: "Botanica Roasters", category: "UI/UX & Brand", status: "Draft", budget: "$450", deposit: "$150", deadline: "2027-01-08", notes: "Minimalist forest-green packaging system and mobile ordering flow.", showcase: [{ id: "sc_1", label: "Forest_Hero_Concept.svg", kind: "svg-demo", addedOn: "2026-12-20", videoNotes: [] }] },
+        { id: "proj_2", title: "Kinetic Typography Teaser", client: "Verve Studio", category: "Motion Design", status: "Delivered", budget: "$300", deposit: "$300", deadline: "2026-12-19", notes: "15s emerald glassmorphism reveal.", showcase: [] }
+      ]
+    };
+
+    let state = loadState();
+    let currentView = "zencutry";
+    let vaultMode = "files";
+    let selectedSubjectId = state.subjects[0]?.id || null;
+    let selectedProjectId = state.projects[0]?.id || null;
+    let editingPaperId = null;
+    let caseStudyMode = false;
+    let activeFlashcardId = null;
+    let activeShowcaseItemRef = null;
+    let achievementCategory = "all";
+    let previouslyUnlockedIds = new Set();
+
+    let viewerTimerInterval = null;
+    let viewerSessionSeconds = 0;
+    let viewerActiveSubjectId = null;
+    let fcTimerInterval = null;
+    let fcSessionSeconds = 0;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(DEFAULT_STATE);
+        const p = JSON.parse(raw);
+        return {
+          settings: { ...DEFAULT_STATE.settings, ...(p.settings || {}) },
+          profile: { ...DEFAULT_STATE.profile, ...(p.profile || {}) },
+          flashcardStats: { ...DEFAULT_STATE.flashcardStats, ...(p.flashcardStats || {}) },
+          annotations: p.annotations || {},
+          flashcards: Array.isArray(p.flashcards) ? p.flashcards : structuredClone(DEFAULT_STATE.flashcards),
+          exams: Array.isArray(p.exams) ? p.exams : structuredClone(DEFAULT_STATE.exams),
+          syllabus: Array.isArray(p.syllabus) ? p.syllabus : structuredClone(DEFAULT_STATE.syllabus),
+          subjects: Array.isArray(p.subjects) ? p.subjects.map((s) => ({ noteSeconds: 0, ...s })) : structuredClone(DEFAULT_STATE.subjects),
+          papers: Array.isArray(p.papers) ? p.papers : structuredClone(DEFAULT_STATE.papers),
+          projects: Array.isArray(p.projects) ? p.projects : structuredClone(DEFAULT_STATE.projects)
+        };
+      } catch (e) { return structuredClone(DEFAULT_STATE); }
+    }
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+    function showToast(msg) {
+      const b = document.getElementById("toastBanner");
+      document.getElementById("toastText").textContent = msg;
+      b.classList.remove("hidden");
+      clearTimeout(b._t);
+      b._t = setTimeout(() => b.classList.add("hidden"), 2400);
+    }
+    function escapeHtml(str) {
+      return String(str ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+    }
+    function formatSeconds(sec) {
+      const s = Math.max(0, Math.floor(sec || 0));
+      const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), rem = s % 60;
+      return h > 0 ? `${h}h ${m}m ${rem}s` : `${m}m ${rem}s`;
+    }
+    function formatClockMMSS(sec) {
+      const s = Math.max(0, Math.floor(sec || 0));
+      return `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
+    }
+    function formatMinutes(m) { return `${Math.floor(m / 60)}h ${m % 60}m`; }
+
+    // =========================================================================
+    // 2. SPECULAR LIGHT REFLECTION ENGINE (GYRO + TOUCH/POINTER)
+    // =========================================================================
+    function updateSpecularLight(nx, ny) {
+      const xPct = Math.max(5, Math.min(95, 50 + nx * 42));
+      const yPct = Math.max(5, Math.min(95, 32 + ny * 42));
+      document.documentElement.style.setProperty("--spec-x", `${xPct.toFixed(1)}%`);
+      document.documentElement.style.setProperty("--spec-y", `${yPct.toFixed(1)}%`);
+      const orb1 = document.getElementById("ambientOrb1"), orb2 = document.getElementById("ambientOrb2");
+      if (orb1) orb1.style.transform = `translate3d(${nx * -26}px, ${ny * -22}px, 0)`;
+      if (orb2) orb2.style.transform = `translate3d(${nx * 28}px, ${ny * 24}px, 0)`;
+    }
+
+    window.addEventListener("pointermove", (e) => {
+      const nx = (e.clientX / Math.max(window.innerWidth, 1)) - 0.5;
+      const ny = (e.clientY / Math.max(window.innerHeight, 1)) - 0.5;
+      updateSpecularLight(nx, ny);
+    }, { passive: true });
+
+    function handleDeviceOrientation(e) {
+      if (e.gamma === null || e.beta === null) return;
+      const nx = Math.max(-0.5, Math.min(0.5, e.gamma / 70));
+      const ny = Math.max(-0.5, Math.min(0.5, (e.beta - 45) / 70));
+      updateSpecularLight(nx, ny);
+    }
+
+    async function requestGyroPermission() {
+      try {
+        if (typeof DeviceOrientationEvent !== "undefined" && typeof DeviceOrientationEvent.requestPermission === "function") {
+          const res = await DeviceOrientationEvent.requestPermission();
+          if (res === "granted") {
+            window.addEventListener("deviceorientation", handleDeviceOrientation, true);
+            showToast("iPhone Gyroscope reflections enabled");
+          } else {
+            showToast("Motion permission declined");
+          }
+        } else {
+          window.addEventListener("deviceorientation", handleDeviceOrientation, true);
+          showToast("Motion specular reflections active");
+        }
+      } catch (err) {
+        showToast("Touch & tilt reflections ready");
+      }
+    }
+
+    // Scroll-responsive iOS 26 Floating Tab Bar condense/expand
+    let lastScrollY = 0;
+    window.addEventListener("scroll", () => {
+      const dock = document.getElementById("iosBottomTabDock");
+      if (!dock) return;
+      const y = window.scrollY || 0;
+      if (y > 90 && y > lastScrollY + 12) {
+        dock.classList.add("is-condensed");
+      } else if (y < lastScrollY - 10 || y <= 40) {
+        dock.classList.remove("is-condensed");
+      }
+      lastScrollY = y;
+      requestAnimationFrame(positionTabIndicator);
+    }, { passive: true });
+
+    // =========================================================================
+    // 3. BOOTING SCREEN
+    // =========================================================================
+    let bootTimer = null;
+    function startBootSequence() {
+      const screen = document.getElementById("bootScreen");
+      const ring = document.getElementById("bootProgressRing");
+      const pctText = document.getElementById("bootPercentText");
+      const status = document.getElementById("bootStatusText");
+      const enterBtn = document.getElementById("bootEnterBtn");
+      const circumference = 326.73;
+      screen.classList.remove("is-hidden");
+      let p = 0;
+      const msgs = ["Refracting morning light...", "Polishing Liquid Glass...", "Syncing study sanctuary...", "Ready"];
+      clearInterval(bootTimer);
+      bootTimer = setInterval(() => {
+        p = Math.min(100, p + Math.floor(Math.random() * 16) + 12);
+        ring.style.strokeDashoffset = circumference - (circumference * p) / 100;
+        pctText.textContent = `${p}%`;
+        status.textContent = msgs[Math.min(msgs.length - 1, Math.floor((p / 100) * msgs.length))];
+        if (p >= 100) {
+          clearInterval(bootTimer);
+          enterBtn.classList.remove("hidden");
+          setTimeout(() => dismissBootScreen(), 500);
+        }
+      }, 140);
+    }
+    function dismissBootScreen() {
+      clearInterval(bootTimer);
+      document.getElementById("bootScreen").classList.add("is-hidden");
+      setTimeout(positionTabIndicator, 60);
+    }
+
+    // =========================================================================
+    // 4. APPEARANCE, BOTTOM SHEETS & TAB BAR MORPHING PILL
+    // =========================================================================
+    function applyAppearance() {
+      const theme = THEME_ORDER.includes(state.settings.theme) ? state.settings.theme : "light";
+      const glassStyle = state.settings.glassStyle === "tinted" ? "tinted" : "clear";
+      document.documentElement.setAttribute("data-theme", theme);
+      document.documentElement.setAttribute("data-glass-style", glassStyle);
+
+      document.getElementById("glassClearBtn")?.classList.toggle("active", glassStyle === "clear");
+      document.getElementById("glassTintedBtn")?.classList.toggle("active", glassStyle === "tinted");
+
+      const showFreelance = state.settings.showFreelance !== false;
+      const flToggle = document.getElementById("settingFreelanceToggle");
+      if (flToggle) flToggle.checked = showFreelance;
+      document.getElementById("navFreelanceBtn")?.classList.toggle("hidden", !showFreelance);
+      document.getElementById("homeNewProjectBtn")?.classList.toggle("hidden", !showFreelance);
+      document.getElementById("kpiFreelanceCard")?.classList.toggle("hidden", !showFreelance);
+
+      const chimeToggle = document.getElementById("settingChimeToggle");
+      if (chimeToggle) chimeToggle.checked = state.settings.completionChime !== false;
+
+      document.querySelectorAll(".theme-pill").forEach((btn) => {
+        btn.classList.toggle("is-active", btn.dataset.themeVal === theme);
+      });
+      requestAnimationFrame(positionTabIndicator);
+    }
+
+    function setTheme(theme) {
+      state.settings.theme = theme;
+      applyAppearance();
+      saveState();
+      renderAll();
+    }
+    function setGlassStyle(style) {
+      state.settings.glassStyle = style;
+      applyAppearance();
+      saveState();
+      showToast(style === "clear" ? "Clear Liquid Glass" : "Tinted Liquid Glass");
+    }
+    function updateFreelanceVisibilitySetting() {
+      state.settings.showFreelance = document.getElementById("settingFreelanceToggle").checked;
+      applyAppearance();
+      saveState();
+      if (!state.settings.showFreelance && currentView === "freelance") switchView("zencutry");
+    }
+    function updateChimeSetting() {
+      state.settings.completionChime = !!document.getElementById("settingChimeToggle")?.checked;
+      saveState();
+    }
+
+    function positionTabIndicator() {
+      const dock = document.getElementById("iosBottomTabDock");
+      const indicator = document.getElementById("tabGlassIndicator");
+      const activeBtn = dock?.querySelector(`.ios-tab-btn[data-view="${currentView}"]`);
+      if (!dock || !indicator || !activeBtn || activeBtn.classList.contains("hidden")) return;
+      const dockRect = dock.getBoundingClientRect();
+      const btnRect = activeBtn.getBoundingClientRect();
+      indicator.style.width = `${btnRect.width}px`;
+      indicator.style.transform = `translateX(${btnRect.left - dockRect.left - 6}px)`;
+    }
+    window.addEventListener("resize", positionTabIndicator);
+
+    const VIEW_TITLES = {
+      zencutry: "Zencutry",
+      vault: "Study Vault",
+      papers: "Paper Stats",
+      freelance: "Studio",
+      user: "Profile & Medals"
+    };
+
+    function switchView(viewName) {
+      if (viewName === "freelance" && state.settings.showFreelance === false) viewName = "zencutry";
+      currentView = viewName;
+      document.getElementById("iosHeaderTitle").textContent = VIEW_TITLES[viewName] || "Zenn";
+      syncFlashcardSessionTimer();
+
+      ["zencutry", "vault", "papers", "freelance", "user"].forEach((v) => {
+        const el = document.getElementById(`view-${v}`);
+        if (!el) return;
+        const active = v === viewName;
+        el.classList.toggle("hidden", !active);
+        if (active) {
+          el.classList.add("flex");
+          el.classList.remove("view-anim");
+          void el.offsetWidth;
+          el.classList.add("view-anim");
+        }
+      });
+
+      document.querySelectorAll("#iosBottomTabDock .ios-tab-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.view === viewName);
+      });
+      positionTabIndicator();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      renderAll();
+    }
+
+    function openSheet(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.add("is-open");
+      if (id === "assistantSheet") renderAssistantMessages();
+    }
+    function closeSheet(id) {
+      document.getElementById(id)?.classList.remove("is-open");
+    }
+
+    function switchVaultMode(mode) {
+      vaultMode = mode;
+      const isFiles = mode === "files";
+      document.getElementById("vaultFilesPanel").classList.toggle("hidden", !isFiles);
+      document.getElementById("vaultGamePanel").classList.toggle("hidden", isFiles);
+      if (!isFiles) document.getElementById("vaultGamePanel").classList.add("flex");
+      document.getElementById("vaultTabFilesBtn").classList.toggle("active", isFiles);
+      document.getElementById("vaultTabGameBtn").classList.toggle("active", !isFiles);
+      syncFlashcardSessionTimer();
+      renderFlashcardsView();
+    }
+
+    function syncFlashcardSessionTimer() {
+      const active = currentView === "vault" && vaultMode === "game";
+      if (active && !fcTimerInterval) {
+        fcTimerInterval = setInterval(() => {
+          fcSessionSeconds++;
+          state.flashcardStats.totalSeconds = (state.flashcardStats.totalSeconds || 0) + 1;
+          const sEl = document.getElementById("fcSessionTimer");
+          if (sEl) sEl.textContent = formatClockMMSS(fcSessionSeconds);
+          const tEl = document.getElementById("fcTotalTime");
+          if (tEl) tEl.textContent = formatSeconds(state.flashcardStats.totalSeconds);
+          if (fcSessionSeconds % 5 === 0) saveState();
+        }, 1000);
+      } else if (!active && fcTimerInterval) {
+        clearInterval(fcTimerInterval);
+        fcTimerInterval = null;
+        saveState();
+      }
+    }
+
+    function switchHomeTab(tab) {
+      ["weekly", "exams", "revisit"].forEach((t) => {
+        const el = document.getElementById(`hometab-${t}`);
+        el.classList.toggle("hidden", t !== tab);
+        if (t === tab) el.classList.add("flex");
+      });
+      document.querySelectorAll("[data-hometab]").forEach((b) => b.classList.toggle("active", b.dataset.hometab === tab));
+    }
+
+    // =========================================================================
+    // 5. FOCUS TIMER, DYNAMIC ISLAND LIVE ACTIVITY & AMBIENT AUDIO
+    // =========================================================================
+    let timerPresetMins = 25;
+    let timerSecondsLeft = 25 * 60;
+    let timerInterval = null;
+
+    function updateTimerDisplay() {
+      const txt = `${String(Math.floor(timerSecondsLeft / 60)).padStart(2, "0")}:${String(timerSecondsLeft % 60).padStart(2, "0")}`;
+      document.getElementById("timerClock").textContent = txt;
+      document.getElementById("islandClock").textContent = txt;
+      document.getElementById("focusLockClock").textContent = txt;
+    }
+    function setTimerPreset(mins) {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      document.getElementById("timerToggleBtn").textContent = "Start & Lock";
+      document.getElementById("dynamicIslandBtn").classList.remove("is-live");
+      document.getElementById("islandLabel").textContent = "Focus";
+      timerPresetMins = mins;
+      timerSecondsLeft = mins * 60;
+      updateTimerDisplay();
+    }
+    function toggleTimer() {
+      const btn = document.getElementById("timerToggleBtn");
+      const lockPauseBtn = document.getElementById("focusLockPauseBtn");
+      const lockStatus = document.getElementById("focusLockStatus");
+      const overlay = document.getElementById("focusLockOverlay");
+      const island = document.getElementById("dynamicIslandBtn");
+
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        btn.textContent = "Resume & Lock";
+        if (lockPauseBtn) lockPauseBtn.textContent = "Resume";
+        if (lockStatus) lockStatus.textContent = "Paused";
+        island.classList.remove("is-live");
+        return;
+      }
+
+      closeSheet("timerSheet");
+      const subId = document.getElementById("timerSubjectSelect").value;
+      const sub = state.subjects.find((s) => s.id === subId);
+      document.getElementById("focusLockSubject").textContent = sub ? sub.name : "Deep Focus";
+      document.getElementById("islandLabel").textContent = sub ? sub.name.split(" ")[0] : "Live";
+      island.classList.add("is-live");
+      overlay.classList.remove("hidden");
+
+      btn.textContent = "Pause";
+      if (lockPauseBtn) lockPauseBtn.textContent = "Pause";
+      if (lockStatus) lockStatus.textContent = "Deep Work";
+
+      timerInterval = setInterval(() => {
+        if (timerSecondsLeft > 0) {
+          timerSecondsLeft--;
+          updateTimerDisplay();
+        } else {
+          clearInterval(timerInterval);
+          timerInterval = null;
+          btn.textContent = "Start & Lock";
+          island.classList.remove("is-live");
+          document.getElementById("islandLabel").textContent = "Done";
+          overlay.classList.add("hidden");
+          addStudyMinutesToSubject(document.getElementById("timerSubjectSelect").value, timerPresetMins);
+          timerSecondsLeft = timerPresetMins * 60;
+          updateTimerDisplay();
+          fadeOutAmbientMixer();
+          if (state.settings.completionChime !== false) playCompletionChime();
+          showToast(`Logged +${timerPresetMins}m focus session`);
+        }
+      }, 1000);
+    }
+    function exitFocusLock() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+      document.getElementById("focusLockOverlay").classList.add("hidden");
+      document.getElementById("dynamicIslandBtn").classList.remove("is-live");
+      document.getElementById("timerToggleBtn").textContent = timerSecondsLeft < timerPresetMins * 60 ? "Resume & Lock" : "Start & Lock";
+    }
+    function resetTimer() {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      document.getElementById("dynamicIslandBtn").classList.remove("is-live");
+      document.getElementById("islandLabel").textContent = "Focus";
+      document.getElementById("timerToggleBtn").textContent = "Start & Lock";
+      document.getElementById("focusLockPauseBtn").textContent = "Start";
+      document.getElementById("focusLockStatus").textContent = "Ready";
+      timerSecondsLeft = timerPresetMins * 60;
+      updateTimerDisplay();
+    }
+    function addStudyMinutesToSubject(subId, mins) {
+      const sub = state.subjects.find((s) => s.id === subId);
+      if (!sub) return;
+      sub.studyMinutes = (sub.studyMinutes || 0) + mins;
+      saveState();
+      renderAll();
+    }
+    function quickLogTimerSubject(mins) {
+      const subId = document.getElementById("timerSubjectSelect").value;
+      if (!subId) return showToast("Add a subject first");
+      addStudyMinutesToSubject(subId, mins);
+      showToast(`Logged +${mins}m study time`);
+    }
+
+    function playCompletionChime() {
+      try {
+        ensureAudio();
+        if (!audioCtx) return;
+        const now = audioCtx.currentTime;
+        [528, 792].forEach((freq, i) => {
+          const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+          osc.type = i === 0 ? "sine" : "triangle";
+          osc.frequency.setValueAtTime(freq, now + i * 0.14);
+          gain.gain.setValueAtTime(0.0001, now + i * 0.14);
+          gain.gain.exponentialRampToValueAtTime(0.14 / (i + 1), now + i * 0.14 + 0.04);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.14 + 2.1);
+          osc.connect(gain).connect(audioCtx.destination);
+          osc.start(now + i * 0.14);
+          osc.stop(now + i * 0.14 + 2.2);
+        });
+      } catch (e) {}
+    }
+
+    let audioCtx = null, ambientEnabled = false, ambientNodes = null;
+    function createNoiseBuffer(ctx, type) {
+      const length = ctx.sampleRate * 3, buffer = ctx.createBuffer(1, length, ctx.sampleRate), data = buffer.getChannelData(0);
+      let lastOut = 0;
+      for (let i = 0; i < length; i++) {
+        const white = Math.random() * 2 - 1;
+        if (type === "brown") { data[i] = (lastOut + 0.02 * white) / 1.02; lastOut = data[i]; data[i] *= 3.2; }
+        else data[i] = white;
+      }
+      return buffer;
+    }
+    function ensureAudio() {
+      if (audioCtx) return;
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return;
+      audioCtx = new Ctx();
+      const master = audioCtx.createGain();
+      master.gain.value = 0.0001;
+      master.connect(audioCtx.destination);
+      const makeLayer = (type, freq, q) => {
+        const src = audioCtx.createBufferSource(); src.buffer = createNoiseBuffer(audioCtx, type); src.loop = true;
+        const filter = audioCtx.createBiquadFilter(); filter.type = type === "wind" ? "bandpass" : "lowpass"; filter.frequency.value = freq; filter.Q.value = q;
+        const gain = audioCtx.createGain(); gain.gain.value = 0;
+        src.connect(filter).connect(gain).connect(master); src.start();
+        return gain;
+      };
+      ambientNodes = { master, rain: makeLayer("white", 2400, 0.7), wind: makeLayer("wind", 420, 2.2), brown: makeLayer("brown", 380, 0.6) };
+    }
+    function toggleAmbientMute() {
+      try {
+        ensureAudio();
+        if (!audioCtx || !ambientNodes) return;
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        ambientEnabled = !ambientEnabled;
+        ambientNodes.master.gain.setTargetAtTime(ambientEnabled ? 0.55 : 0.0001, audioCtx.currentTime, 0.25);
+        updateAmbientMix();
+      } catch (e) {}
+    }
+    function fadeOutAmbientMixer() {
+      if (!audioCtx || !ambientNodes || !ambientEnabled) return;
+      ambientNodes.master.gain.setTargetAtTime(0.0001, audioCtx.currentTime, 0.8);
+      ambientEnabled = false;
+      document.getElementById("ambientMuteBtn").textContent = "Enable Audio";
+    }
+    function updateAmbientMix() {
+      const r = (Number(document.getElementById("mixRain")?.value) || 0) / 100;
+      const w = (Number(document.getElementById("mixWind")?.value) || 0) / 100;
+      const b = (Number(document.getElementById("mixBrown")?.value) || 0) / 100;
+      document.getElementById("ambientMuteBtn").textContent = ambientEnabled ? "Mute Audio" : "Enable Audio";
+      if (!audioCtx || !ambientNodes) return;
+      const now = audioCtx.currentTime;
+      ambientNodes.rain.gain.setTargetAtTime(r * 0.35, now, 0.12);
+      ambientNodes.wind.gain.setTargetAtTime(w * 0.45, now, 0.12);
+      ambientNodes.brown.gain.setTargetAtTime(b * 0.65, now, 0.12);
+    }
+
+    // =========================================================================
+    // 6. GRADING, CHARTS & DRILL-DOWN
+    // =========================================================================
+    function computeGrade(marks, maxMarks) {
+      const pct = (Number(marks) / Math.max(Number(maxMarks) || 100, 1)) * 100;
+      if (pct >= 75) return { letter: "A", pct };
+      if (pct >= 50) return { letter: "B", pct };
+      if (pct >= 32) return { letter: "C", pct };
+      if (pct >= 20) return { letter: "S", pct };
+      return { letter: "F", pct };
+    }
+    function updateLiveGradePreview() {
+      const m = Number(document.getElementById("modalPaperMarks").value) || 0;
+      const max = Math.max(1, Number(document.getElementById("modalPaperMax").value) || 100);
+      const g = computeGrade(m, max);
+      const el = document.getElementById("liveGradePreview");
+      el.className = `grade-badge grade-${g.letter}`;
+      el.textContent = `${g.letter} (${g.pct.toFixed(1)}%)`;
+    }
+    function renderBarChart(containerId, onBarClickFnName) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+      if (!state.subjects.length) {
+        container.innerHTML = `<div class="h-full flex items-center justify-center text-xs" style="color: var(--text-muted);">No subjects yet.</div>`;
+        return;
+      }
+      const data = state.subjects.map((s) => ({ id: s.id, name: s.name, count: state.papers.filter((p) => p.subjectId === s.id).length }));
+      const maxCount = Math.max(...data.map((d) => d.count), 1);
+      const w = 400, h = 180, padL = 18, padR = 18, padT = 24, padB = 30;
+      const plotW = w - padL - padR, plotH = h - padT - padB, slotW = plotW / data.length;
+      const barW = Math.min(44, slotW * 0.54);
+      let grid = "", bars = "";
+      for (let i = 0; i <= 3; i++) {
+        const y = padT + (plotH * i) / 3;
+        grid += `<line x1="${padL}" y1="${y}" x2="${w - padR}" y2="${y}" stroke="var(--chart-grid)" stroke-dasharray="4 4" />`;
+      }
+      data.forEach((d, i) => {
+        const cx = padL + slotW * (i + 0.5);
+        const bh = d.count > 0 ? Math.max(14, (d.count / maxCount) * plotH) : 6;
+        const by = padT + plotH - bh;
+        const label = d.name.length > 11 ? d.name.slice(0, 10) + "…" : d.name;
+        bars += `<g class="cursor-pointer" onclick="${onBarClickFnName}('${d.id}')"><rect x="${cx - barW / 2}" y="${by}" width="${barW}" height="${bh}" rx="10" fill="url(#zennBarGrad)"/><text x="${cx}" y="${by - 6}" text-anchor="middle" font-size="11" font-weight="800" fill="var(--text-primary)">${d.count}</text><text x="${cx}" y="${h - 8}" text-anchor="middle" font-size="10" font-weight="600" fill="var(--text-secondary)">${escapeHtml(label)}</text></g>`;
+      });
+      container.innerHTML = `<svg viewBox="0 0 ${w} ${h}" class="w-full h-full overflow-visible"><defs><linearGradient id="zennBarGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="var(--accent-primary)"/><stop offset="100%" stop-color="var(--accent-highlight)"/></linearGradient></defs>${grid}${bars}</svg>`;
+    }
+    function renderLineChart(containerId, list) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+      const sorted = [...list].sort((a, b) => a.date.localeCompare(b.date));
+      if (!sorted.length) {
+        container.innerHTML = `<div class="h-full flex items-center justify-center text-xs" style="color: var(--text-muted);">No papers in filter.</div>`;
+        return;
+      }
+      const w = 400, h = 180, padL = 34, padR = 18, padT = 24, padB = 28;
+      const plotW = w - padL - padR, plotH = h - padT - padB;
+      let grid = "";
+      [0, 50, 100].forEach((pct) => {
+        const y = padT + plotH - (pct / 100) * plotH;
+        grid += `<line x1="${padL}" y1="${y}" x2="${w - padR}" y2="${y}" stroke="var(--chart-grid)" stroke-dasharray="4 4"/><text x="${padL - 6}" y="${y + 3}" text-anchor="end" font-size="9" font-weight="600" fill="var(--text-muted)">${pct}%</text>`;
+      });
+      const pts = sorted.map((p, i) => {
+        const pct = Math.max(0, Math.min(100, (p.marks / Math.max(p.maxMarks, 1)) * 100));
+        const x = sorted.length === 1 ? padL + plotW / 2 : padL + (plotW * i) / (sorted.length - 1);
+        const y = padT + plotH - (pct / 100) * plotH;
+        return { x, y, pct, p };
+      });
+      const poly = pts.map((pt) => `${pt.x},${pt.y}`).join(" ");
+      const area = `${pts[0].x},${padT + plotH} ${poly} ${pts[pts.length - 1].x},${padT + plotH}`;
+      const nodes = pts.map((pt) => `<g class="cursor-pointer" onclick="openPaperModal('${pt.p.id}')"><circle cx="${pt.x}" cy="${pt.y}" r="5.5" fill="var(--accent-primary)" stroke="#fff" stroke-width="2"/><text x="${pt.x}" y="${pt.y - 10}" text-anchor="middle" font-size="10" font-weight="800" fill="var(--text-primary)">${Math.round(pt.pct)}%</text><text x="${pt.x}" y="${h - 7}" text-anchor="middle" font-size="9" fill="var(--text-muted)">${pt.p.date.slice(5)}</text></g>`).join("");
+      container.innerHTML = `<svg viewBox="0 0 ${w} ${h}" class="w-full h-full overflow-visible"><defs><linearGradient id="zennAreaGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="var(--accent-highlight)" stop-opacity="0.30"/><stop offset="100%" stop-color="var(--accent-highlight)" stop-opacity="0"/></linearGradient></defs>${grid}${pts.length > 1 ? `<polygon points="${area}" fill="url(#zennAreaGrad)"/><polyline fill="none" stroke="var(--accent-secondary)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="${poly}"/>` : ""}${nodes}</svg>`;
+    }
+    function jumpToSubjectPapers(subId) {
+      switchView("papers");
+      document.getElementById("paperSubjectFilter").value = subId;
+      renderPapersView();
+    }
+
+    // =========================================================================
+    // 7. STUDY VAULT & NOTE-VIEWER TIMER
+    // =========================================================================
+    function addSubject() {
+      const inp = document.getElementById("newSubjectName");
+      const name = inp.value.trim();
+      if (!name) return;
+      const sub = { id: "sub_" + Date.now().toString(36), name, color: "#2d6a4f", studyMinutes: 0, noteSeconds: 0, files: [] };
+      state.subjects.push(sub);
+      selectedSubjectId = sub.id;
+      inp.value = "";
+      saveState();
+      renderAll();
+      showToast(`Added ${name}`);
+    }
+    function selectVaultSubject(id) {
+      selectedSubjectId = id;
+      renderVaultView();
+    }
+    function deleteSelectedSubject() {
+      if (!selectedSubjectId) return;
+      state.subjects = state.subjects.filter((s) => s.id !== selectedSubjectId);
+      state.papers = state.papers.filter((p) => p.subjectId !== selectedSubjectId);
+      selectedSubjectId = state.subjects[0]?.id || null;
+      saveState();
+      renderAll();
+    }
+    async function handleVaultFilesUpload(e) {
+      const files = Array.from(e.target.files || []);
+      const sub = state.subjects.find((s) => s.id === selectedSubjectId);
+      if (!files.length || !sub) return;
+      for (const file of files) {
+        const fid = "f_" + Math.random().toString(36).slice(2, 9);
+        const entry = { id: fid, name: file.name, type: file.type || "application/octet-stream", addedOn: new Date().toISOString().slice(0, 10), objectUrl: URL.createObjectURL(file) };
+        if (file.type.startsWith("text/") || file.name.endsWith(".md")) entry.contentText = await file.text();
+        await idbPutBlob(`vault_${fid}`, file);
+        sub.files.push(entry);
+      }
+      e.target.value = "";
+      saveState();
+      renderAll();
+      showToast(`Attached ${files.length} file(s)`);
+    }
+    async function openVaultFilePreview(fileId) {
+      const sub = state.subjects.find((s) => s.id === selectedSubjectId);
+      const f = sub?.files.find((x) => x.id === fileId);
+      if (!f) return;
+      const url = await resolveBlobUrl(`vault_${f.id}`, f.objectUrl);
+      openAnnotatedViewer({
+        key: `vault_${f.id}`,
+        title: f.name,
+        meta: `${sub.name} • ${f.addedOn}`,
+        type: f.type,
+        contentText: f.contentText,
+        url,
+        isPdf: f.type === "application/pdf" || f.name.toLowerCase().endsWith(".pdf"),
+        subjectTimerId: sub.id
+      });
+    }
+
+    function openPaperModal(paperId = null) {
+      if (!state.subjects.length) return showToast("Add a subject first");
+      editingPaperId = paperId;
+      const sel = document.getElementById("modalPaperSubject");
+      sel.innerHTML = state.subjects.map((s) => `<option value="${s.id}">${escapeHtml(s.name)}</option>`).join("");
+      document.getElementById("modalPaperFile").value = "";
+      if (paperId) {
+        const p = state.papers.find((x) => x.id === paperId);
+        if (!p) return;
+        document.getElementById("paperModalHeading").textContent = "Edit Past Paper";
+        document.getElementById("paperModalSaveBtn").textContent = "Update Paper";
+        sel.value = p.subjectId;
+        document.getElementById("modalPaperTitle").value = p.title;
+        document.getElementById("modalPaperMarks").value = p.marks;
+        document.getElementById("modalPaperMax").value = p.maxMarks;
+        document.getElementById("modalPaperDate").value = p.date;
+        document.getElementById("modalPaperTopics").value = (p.topics || []).join(", ");
+        document.getElementById("modalPaperFileHint").textContent = p.pdfName ? `Attached: ${p.pdfName}` : "No PDF attached yet.";
+      } else {
+        document.getElementById("paperModalHeading").textContent = "Log Past Paper";
+        document.getElementById("paperModalSaveBtn").textContent = "Save Paper";
+        document.getElementById("modalPaperTitle").value = "";
+        document.getElementById("modalPaperMarks").value = 78;
+        document.getElementById("modalPaperMax").value = 100;
+        document.getElementById("modalPaperDate").value = new Date().toISOString().slice(0, 10);
+        document.getElementById("modalPaperTopics").value = "";
+        document.getElementById("modalPaperFileHint").textContent = "Optional — attach PDF now or later.";
+      }
+      updateLiveGradePreview();
+      openSheet("paperSheet");
+    }
+    async function saveNewPaper() {
+      const subjectId = document.getElementById("modalPaperSubject").value;
+      const title = document.getElementById("modalPaperTitle").value.trim() || "Untitled Paper";
+      const marks = parseFloat(document.getElementById("modalPaperMarks").value) || 0;
+      const maxMarks = Math.max(1, parseFloat(document.getElementById("modalPaperMax").value) || 100);
+      const date = document.getElementById("modalPaperDate").value || new Date().toISOString().slice(0, 10);
+      const topics = document.getElementById("modalPaperTopics").value.split(",").map((t) => t.trim()).filter(Boolean);
+      const file = document.getElementById("modalPaperFile").files?.[0] || null;
+
+      let paper = editingPaperId ? state.papers.find((x) => x.id === editingPaperId) : null;
+      if (!paper) {
+        paper = { id: "p_" + Date.now().toString(36), subjectId, title, marks, maxMarks, date, topics };
+        state.papers.push(paper);
+      } else {
+        Object.assign(paper, { subjectId, title, marks, maxMarks, date, topics });
+      }
+      if (file) {
+        paper.pdfName = file.name;
+        paper.pdfType = file.type || "application/pdf";
+        paper.pdfUrl = URL.createObjectURL(file);
+        await idbPutBlob(`paper_${paper.id}`, file);
+      }
+      saveState();
+      closeSheet("paperSheet");
+      renderAll();
+      showToast(`Saved ${title} (${computeGrade(marks, maxMarks).letter})`);
+    }
+    async function openPaperPdf(paperId) {
+      const p = state.papers.find((x) => x.id === paperId);
+      if (!p || !p.pdfName) return;
+      const url = await resolveBlobUrl(`paper_${p.id}`, p.pdfUrl);
+      openAnnotatedViewer({ key: `paper_${p.id}`, title: p.pdfName, meta: `${p.title} • ${p.date}`, type: p.pdfType || "application/pdf", url, isPdf: true, subjectTimerId: p.subjectId });
+    }
+    function deletePaper(id) {
+      state.papers = state.papers.filter((p) => p.id !== id);
+      saveState();
+      renderAll();
+    }
+
+    // =========================================================================
+    // 8. MEDIA / PDF VIEWER WITH LIVE NOTE TIMER & ANNOTATIONS
+    // =========================================================================
+    let annoTool = "pointer", annoColor = "#fef08a", annoKey = null, dragStart = null;
+
+    function startViewerNoteTimer(subjectId) {
+      stopViewerNoteTimer(false);
+      if (!subjectId) return;
+      viewerActiveSubjectId = subjectId;
+      viewerSessionSeconds = 0;
+      const badge = document.getElementById("viewerSessionTimerBadge");
+      const txt = document.getElementById("viewerSessionTimerText");
+      const island = document.getElementById("dynamicIslandBtn");
+      badge.classList.remove("hidden"); badge.classList.add("flex");
+      txt.textContent = "00:00";
+      island.classList.add("is-live");
+      document.getElementById("islandLabel").textContent = "Reading";
+
+      viewerTimerInterval = setInterval(() => {
+        viewerSessionSeconds++;
+        const clock = formatClockMMSS(viewerSessionSeconds);
+        txt.textContent = clock;
+        document.getElementById("islandClock").textContent = clock;
+      }, 1000);
+    }
+
+    function stopViewerNoteTimer(shouldCommit = true) {
+      if (viewerTimerInterval) {
+        clearInterval(viewerTimerInterval);
+        viewerTimerInterval = null;
+      }
+      document.getElementById("viewerSessionTimerBadge")?.classList.add("hidden");
+      if (!timerInterval) {
+        document.getElementById("dynamicIslandBtn")?.classList.remove("is-live");
+        document.getElementById("islandLabel").textContent = "Focus";
+        updateTimerDisplay();
+      }
+      if (shouldCommit && viewerActiveSubjectId && viewerSessionSeconds > 0) {
+        const sub = state.subjects.find((s) => s.id === viewerActiveSubjectId);
+        if (sub) {
+          sub.noteSeconds = (sub.noteSeconds || 0) + viewerSessionSeconds;
+          const addMins = Math.floor(viewerSessionSeconds / 60);
+          if (addMins > 0) sub.studyMinutes = (sub.studyMinutes || 0) + addMins;
+          saveState();
+          renderAll();
+          showToast(`Saved +${formatSeconds(viewerSessionSeconds)} reading ${sub.name}`);
+        }
+      }
+      viewerActiveSubjectId = null;
+      viewerSessionSeconds = 0;
+    }
+
+    function openAnnotatedViewer({ key, title, meta, type, contentText, url, isPdf, showcaseRef, subjectTimerId }) {
+      annoKey = key;
+      activeShowcaseItemRef = showcaseRef || null;
+      document.getElementById("viewerTitle").textContent = title;
+      document.getElementById("viewerMeta").textContent = meta;
+      const stage = document.getElementById("viewerStage");
+      const toolbar = document.getElementById("viewerAnnoToolbar");
+      const extras = document.getElementById("viewerShowcaseExtras");
+      const beforeCtrl = document.getElementById("viewerBeforeControl");
+      const vidPanel = document.getElementById("viewerVideoNotesPanel");
+
+      extras.classList.add("hidden");
+      beforeCtrl.classList.add("hidden");
+      vidPanel.classList.add("hidden");
+
+      if (contentText) {
+        toolbar.classList.add("hidden");
+        stage.innerHTML = `<pre class="w-full h-full p-5 text-xs whitespace-pre-wrap overflow-auto font-mono" style="background: var(--glass-surface-elevated);">${escapeHtml(contentText)}</pre>`;
+      } else if (showcaseRef?.kind === "svg-demo") {
+        toolbar.classList.add("hidden");
+        stage.innerHTML = `<div class="w-full h-[260px] bg-gradient-to-br from-[#081c15] via-[#1b4332] to-[#40916c] flex flex-col items-center justify-center text-white p-6 text-center"><span class="px-3 py-1 rounded-full bg-white/15 text-[10px] font-bold uppercase mb-2">Botanica Concept</span><h4 class="font-editorial text-2xl font-bold">Forest-Crafted Brand System</h4></div>`;
+      } else if (url && showcaseRef?.kind === "video") {
+        toolbar.classList.add("hidden");
+        stage.innerHTML = `<video id="showcaseVideoEl" src="${url}" controls playsinline class="max-h-[54vh] w-full rounded-xl bg-black"></video>`;
+        extras.classList.remove("hidden"); extras.classList.add("flex");
+        vidPanel.classList.remove("hidden"); vidPanel.classList.add("flex");
+        renderVideoNotes();
+      } else if (url && showcaseRef?.kind === "image") {
+        toolbar.classList.add("hidden");
+        extras.classList.remove("hidden"); extras.classList.add("flex");
+        beforeCtrl.classList.remove("hidden"); beforeCtrl.classList.add("flex");
+        if (showcaseRef.beforeUrl) {
+          stage.innerHTML = `<div class="ba-container"><img src="${url}" alt="Final"/><div class="ba-after-wrap" id="baAfterWrap"><img src="${showcaseRef.beforeUrl}" alt="Before"/></div><div class="ba-divider" id="baDivider"></div><div class="ba-knob" id="baKnob">↔</div><input type="range" min="0" max="100" value="50" class="ba-range" oninput="setBeforeAfterSplit(this.value)"/></div>`;
+        } else {
+          stage.innerHTML = `<img src="${url}" alt="${escapeHtml(title)}" class="max-h-[54vh] max-w-full object-contain rounded-xl"/>`;
+        }
+      } else if (url && (isPdf || (type || "").includes("pdf"))) {
+        toolbar.classList.remove("hidden"); toolbar.classList.add("flex");
+        setAnnoTool("pointer");
+        stage.innerHTML = `<iframe src="${url}" class="w-full h-[54vh] border-0 rounded-xl bg-white"></iframe>`;
+      } else if (url && (type || "").startsWith("image/")) {
+        toolbar.classList.remove("hidden"); toolbar.classList.add("flex");
+        setAnnoTool("pointer");
+        stage.innerHTML = `<img src="${url}" alt="${escapeHtml(title)}" class="max-h-[54vh] max-w-full object-contain rounded-xl"/>`;
+      } else {
+        toolbar.classList.add("hidden");
+        stage.innerHTML = `<div class="p-6 text-center text-xs">File saved in Vault.</div>`;
+      }
+      renderAnnotations();
+      if (subjectTimerId) startViewerNoteTimer(subjectTimerId);
+      openSheet("mediaViewerSheet");
+    }
+
+    function setBeforeAfterSplit(val) {
+      const v = Number(val);
+      const wrap = document.getElementById("baAfterWrap"), div = document.getElementById("baDivider"), knob = document.getElementById("baKnob");
+      if (wrap) wrap.style.width = `${v}%`;
+      if (div) div.style.left = `${v}%`;
+      if (knob) knob.style.left = `${v}%`;
+    }
+    function setAnnoTool(tool) {
+      annoTool = tool;
+      const overlay = document.getElementById("viewerAnnoOverlay");
+      overlay.style.pointerEvents = tool === "pointer" ? "none" : "auto";
+      document.querySelectorAll(".anno-tool-btn").forEach((b) => {
+        const active = b.dataset.tool === tool;
+        b.className = `anno-tool-btn ${active ? "btn-liquid-primary" : "btn-liquid-glass"} text-xs !py-1 !px-2.5`;
+      });
+    }
+    function renderAnnotations() {
+      const overlay = document.getElementById("viewerAnnoOverlay");
+      const list = state.annotations[annoKey] || [];
+      overlay.innerHTML = list.map((a) => a.kind === "highlight"
+        ? `<div class="anno-highlight" style="left:${a.x}%;top:${a.y}%;width:${a.w}%;height:${a.h}%;background:${a.color};opacity:0.52;"></div>`
+        : `<div class="anno-sticky" style="left:${a.x}%;top:${a.y}%;background:${a.color};">${escapeHtml(a.text)}</div>`
+      ).join("");
+    }
+    function undoAnnotation() {
+      if (!annoKey || !state.annotations[annoKey]?.length) return;
+      state.annotations[annoKey].pop(); saveState(); renderAnnotations();
+    }
+    document.getElementById("viewerAnnoOverlay").addEventListener("pointerdown", (e) => {
+      if (!annoKey || annoTool === "pointer") return;
+      const rect = e.currentTarget.getBoundingClientRect();
+      const xPct = ((e.clientX - rect.left) / rect.width) * 100;
+      const yPct = ((e.clientY - rect.top) / rect.height) * 100;
+      if (annoTool === "sticky") {
+        const note = document.createElement("input");
+        note.type = "text"; note.placeholder = "Note + Enter"; note.className = "anno-sticky outline-none";
+        note.style.left = `${Math.min(68, xPct)}%`; note.style.top = `${Math.min(80, yPct)}%`;
+        e.currentTarget.appendChild(note); note.focus();
+        note.onkeydown = (ev) => {
+          if (ev.key === "Enter") {
+            const text = note.value.trim();
+            if (text) {
+              state.annotations[annoKey] = state.annotations[annoKey] || [];
+              state.annotations[annoKey].push({ kind: "sticky", x: Math.min(68, xPct), y: Math.min(80, yPct), text, color: annoColor });
+              saveState();
+            }
+            renderAnnotations();
+          }
+        };
+      } else if (annoTool === "highlight") dragStart = { xPct, yPct };
+    });
+    document.getElementById("viewerAnnoOverlay").addEventListener("pointerup", (e) => {
+      if (!dragStart || !annoKey || annoTool !== "highlight") return;
+      const rect = e.currentTarget.getBoundingClientRect();
+      const x2 = ((e.clientX - rect.left) / rect.width) * 100;
+      const y2 = ((e.clientY - rect.top) / rect.height) * 100;
+      const w = Math.abs(x2 - dragStart.xPct), h = Math.abs(y2 - dragStart.yPct);
+      if (w > 2 && h > 1.5) {
+        state.annotations[annoKey] = state.annotations[annoKey] || [];
+        state.annotations[annoKey].push({ kind: "highlight", x: Math.min(dragStart.xPct, x2), y: Math.min(dragStart.yPct, y2), w, h, color: annoColor });
+        saveState(); renderAnnotations();
+      }
+      dragStart = null;
+    });
+    function closeMediaViewer() {
+      stopViewerNoteTimer(true);
+      document.getElementById("viewerStage").innerHTML = "";
+      document.getElementById("viewerAnnoOverlay").innerHTML = "";
+      activeShowcaseItemRef = null;
+      closeSheet("mediaViewerSheet");
+    }
+
+    // =========================================================================
+    // 9. FLASHCARDS, EXAMS, SYLLABUS & FREELANCE
+    // =========================================================================
+    function openFlashcardModal() {
+      const sel = document.getElementById("fcModalSubject");
+      sel.innerHTML = state.subjects.map((s) => `<option value="${s.id}">${escapeHtml(s.name)}</option>`).join("");
+      openSheet("flashcardSheet");
+    }
+    function saveFlashcard() {
+      const front = document.getElementById("fcModalFront").value.trim();
+      const back = document.getElementById("fcModalBack").value.trim();
+      if (!front || !back) return;
+      state.flashcards.push({ id: "fc_" + Date.now().toString(36), subjectId: document.getElementById("fcModalSubject").value, front, back, nextReview: 0 });
+      document.getElementById("fcModalFront").value = "";
+      document.getElementById("fcModalBack").value = "";
+      saveState(); closeSheet("flashcardSheet"); renderFlashcardsView();
+    }
+    function flipActiveFlashcard() { document.getElementById("flashcardInner").classList.toggle("is-flipped"); }
+    function rateFlashcard(rating) {
+      const card = state.flashcards.find((c) => c.id === activeFlashcardId);
+      if (!card) return;
+      const mins = rating === "again" ? 10 : rating === "good" ? 1440 : 5760;
+      card.nextReview = Date.now() + mins * 60000;
+      state.flashcardStats.reviewedCount = (state.flashcardStats.reviewedCount || 0) + 1;
+      document.getElementById("flashcardInner").classList.remove("is-flipped");
+      activeFlashcardId = null;
+      saveState(); renderFlashcardsView();
+    }
+    function saveExamDate() {
+      const title = document.getElementById("examModalTitle").value.trim();
+      const date = document.getElementById("examModalDate").value;
+      if (!title || !date) return;
+      state.exams.push({ id: "ex_" + Date.now().toString(36), title, date });
+      document.getElementById("examModalTitle").value = "";
+      saveState(); closeSheet("examSheet"); renderZencutryHome();
+    }
+    function addSyllabusItem() {
+      const inp = document.getElementById("newSyllabusItemInput");
+      const text = inp.value.trim();
+      if (!text) return;
+      state.syllabus.push({ id: "sy_" + Date.now().toString(36), text, done: false });
+      inp.value = ""; saveState(); renderZencutryHome();
+    }
+    function toggleSyllabusItem(id) {
+      const item = state.syllabus.find((x) => x.id === id);
+      if (!item) return;
+      item.done = !item.done; saveState(); renderZencutryHome();
+    }
+
+    function openProjectModal() {
+      document.getElementById("modalProjDeadline").value = new Date().toISOString().slice(0, 10);
+      openSheet("projectSheet");
+    }
+    function saveNewProject() {
+      const proj = {
+        id: "proj_" + Date.now().toString(36),
+        title: document.getElementById("modalProjTitle").value.trim() || "Untitled Project",
+        client: document.getElementById("modalProjClient").value.trim() || "Client",
+        category: "Studio",
+        status: document.getElementById("modalProjStatus").value,
+        budget: document.getElementById("modalProjBudget").value.trim() || "$0",
+        deposit: document.getElementById("modalProjDeposit").value.trim() || "$0",
+        deadline: document.getElementById("modalProjDeadline").value || "2027-01-15",
+        notes: document.getElementById("modalProjNotes").value.trim(),
+        showcase: []
+      };
+      state.projects.unshift(proj);
+      selectedProjectId = proj.id;
+      saveState(); closeSheet("projectSheet"); renderAll();
+    }
+    function setProjectStage(stage) {
+      const p = state.projects.find((x) => x.id === selectedProjectId);
+      if (!p) return;
+      p.status = stage; saveState(); renderAll();
+    }
+    function toggleCaseStudyMode() { caseStudyMode = !caseStudyMode; renderFreelanceView(); }
+    function parseMoney(str) { const n = parseFloat(String(str || "0").replace(/[^0-9.]/g, "")); return Number.isFinite(n) ? n : 0; }
+    function openQuoteModal() {
+      const p = state.projects.find((x) => x.id === selectedProjectId);
+      if (!p) return;
+      const total = parseMoney(p.budget), dep = parseMoney(p.deposit);
+      document.getElementById("quoteDate").textContent = new Date().toISOString().slice(0, 10);
+      document.getElementById("quoteRef").textContent = `REF-${p.id.slice(-5).toUpperCase()}`;
+      document.getElementById("quoteClient").textContent = p.client;
+      document.getElementById("quoteProject").textContent = p.title;
+      document.getElementById("quoteTotal").textContent = `$${total.toFixed(2)}`;
+      document.getElementById("quoteDeposit").textContent = `$${dep.toFixed(2)}`;
+      document.getElementById("quoteBalance").textContent = `$${Math.max(0, total - dep).toFixed(2)}`;
+      document.getElementById("quoteNotes").textContent = p.notes || "";
+      openSheet("quoteSheet");
+    }
+    function deleteSelectedProject() {
+      state.projects = state.projects.filter((p) => p.id !== selectedProjectId);
+      selectedProjectId = state.projects[0]?.id || null;
+      saveState(); renderAll();
+    }
+    async function handleShowcaseUpload(e) {
+      const files = Array.from(e.target.files || []);
+      const proj = state.projects.find((p) => p.id === selectedProjectId);
+      if (!files.length || !proj) return;
+      for (const file of files) {
+        const sid = "sc_" + Math.random().toString(36).slice(2, 9);
+        const kind = file.type.startsWith("image/") ? "image" : file.type.startsWith("video/") ? "video" : "file";
+        await idbPutBlob(`show_${sid}`, file);
+        proj.showcase.push({ id: sid, label: file.name, kind, addedOn: new Date().toISOString().slice(0, 10), objectUrl: URL.createObjectURL(file), videoNotes: [] });
+      }
+      e.target.value = ""; saveState(); renderAll();
+    }
+    async function handleBeforeImageUpload(e) {
+      const file = e.target.files?.[0];
+      if (!file || !activeShowcaseItemRef) return;
+      await idbPutBlob(`before_${activeShowcaseItemRef.id}`, file);
+      activeShowcaseItemRef.beforeUrl = URL.createObjectURL(file);
+      saveState(); openShowcaseItem(activeShowcaseItemRef.id);
+    }
+    function addVideoTimestampNote() {
+      const inp = document.getElementById("videoNoteInput");
+      const text = inp.value.trim();
+      const vid = document.getElementById("showcaseVideoEl");
+      if (!text || !activeShowcaseItemRef) return;
+      const t = vid ? Math.floor(vid.currentTime || 0) : 0;
+      const ts = `${String(Math.floor(t / 60)).padStart(2, "0")}:${String(t % 60).padStart(2, "0")}`;
+      activeShowcaseItemRef.videoNotes = activeShowcaseItemRef.videoNotes || [];
+      activeShowcaseItemRef.videoNotes.push({ sec: t, ts, text });
+      inp.value = ""; saveState(); renderVideoNotes();
+    }
+    function renderVideoNotes() {
+      const notes = activeShowcaseItemRef?.videoNotes || [];
+      document.getElementById("videoNotesList").innerHTML = notes.map((n) => `<button onclick="seekVideoTo(${n.sec})" class="btn-liquid-glass text-[11px] !py-1 !px-2.5">⏱ ${n.ts} ${escapeHtml(n.text)}</button>`).join("");
+    }
+    function seekVideoTo(sec) { const vid = document.getElementById("showcaseVideoEl"); if (vid) { vid.currentTime = sec; vid.play(); } }
+    async function openShowcaseItem(id) {
+      const proj = state.projects.find((p) => p.id === selectedProjectId);
+      const item = proj?.showcase.find((x) => x.id === id);
+      if (!item) return;
+      const url = await resolveBlobUrl(`show_${item.id}`, item.objectUrl);
+      if (item.kind === "image") item.beforeUrl = await resolveBlobUrl(`before_${item.id}`, item.beforeUrl);
+      openAnnotatedViewer({ key: `show_${item.id}`, title: item.label, meta: `${proj.title} • ${item.addedOn}`, url, showcaseRef: item });
+    }
+
+    // =========================================================================
+    // 10. VARAFLOWER AI & BACKUP
+    // =========================================================================
+    let assistantHistory = [
+      { role: "bot", text: "Hi, I'm VARAFLOWER. Try: “log 30m physics”, “add paper math 82/100”, “start 25m timer”, or “theme ocean”." }
+    ];
+    function renderAssistantMessages() {
+      const box = document.getElementById("assistantMessages");
+      if (!box) return;
+      box.innerHTML = assistantHistory.map((m) => `
+        <div class="max-w-[88%] px-3.5 py-2 rounded-2xl ${m.role === "user" ? "self-end text-white" : "self-start liquid-card-inner"}" style="${m.role === "user" ? "background: var(--accent-primary);" : ""}">
+          ${escapeHtml(m.text)}
+        </div>
+      `).join("");
+      box.scrollTop = box.scrollHeight;
+    }
+    function handleAssistantSubmit(e) {
+      e.preventDefault();
+      const inp = document.getElementById("assistantInput");
+      const text = (inp?.value || "").trim();
+      if (!text) return;
+      inp.value = ""; runAssistantPrompt(text);
+    }
+    function matchSubjectByText(raw) {
+      const q = (raw || "").toLowerCase().trim();
+      if (!q) return state.subjects[0] || null;
+      return state.subjects.find((s) => s.name.toLowerCase().includes(q)) || state.subjects[0] || null;
+    }
+    function runAssistantPrompt(prompt) {
+      assistantHistory.push({ role: "user", text: prompt });
+      const q = prompt.toLowerCase().trim();
+      let reply = "Try: “log 30m physics”, “add paper math 82/100”, “start 25m timer”, or “theme ocean”.";
+
+      const themeMatch = q.match(new RegExp(`\\b(${THEME_ORDER.join("|")})\\b`));
+      if (themeMatch && q.includes("theme")) {
+        setTheme(themeMatch[1]);
+        reply = `Switched theme to ${themeMatch[1]}.`;
+      } else if (/\b(\d+)\s*m(?:in)?\s*timer\b/.test(q)) {
+        const mins = Number(q.match(/\b(\d+)\s*m/)[1]);
+        setTimerPreset(mins);
+        closeSheet("assistantSheet");
+        toggleTimer();
+        reply = `Started ${mins}m focus lock.`;
+      } else if (/(?:log|\+)\s*(\d+)\s*m/.test(q) && !q.includes("paper")) {
+        const m = q.match(/(?:log|\+)\s*(\d+)\s*m(?:in)?(?:\s+(?:of\s+)?([a-z0-9 &_-]+))?/);
+        const mins = Number(m[1]);
+        const sub = matchSubjectByText(m[2]);
+        if (sub) { addStudyMinutesToSubject(sub.id, mins); reply = `Logged +${mins}m to ${sub.name}.`; }
+      } else if (/(?:add|log)\s+paper/i.test(prompt)) {
+        const m = prompt.match(/(?:add|log)\s+paper\s+([a-zA-Z0-9 &_-]+?)\s+(\d+)(?:\s*\/\s*(\d+))?$/i);
+        if (m) {
+          const sub = matchSubjectByText(m[1]);
+          const marks = Number(m[2]), maxMarks = Number(m[3] || 100);
+          state.papers.push({ id: "p_" + Date.now().toString(36), subjectId: sub.id, title: `${sub.name.split(" ")[0]} Log`, marks, maxMarks, date: new Date().toISOString().slice(0, 10), topics: [] });
+          saveState(); renderAll();
+          reply = `Added paper ${marks}/${maxMarks} (Grade ${computeGrade(marks, maxMarks).letter}).`;
+        }
+      } else if (/\b(summary|grades|status)\b/.test(q)) {
+        const totalMins = state.subjects.reduce((a, s) => a + (s.studyMinutes || 0), 0);
+        reply = `Total study: ${formatMinutes(totalMins)} • ${state.papers.length} papers logged.`;
+      }
+      assistantHistory.push({ role: "bot", text: reply });
+      renderAssistantMessages();
+      showToast(reply);
+    }
+
+    function exportLocalJson() {
+      const copy = structuredClone(state);
+      copy.subjects.forEach((s) => s.files.forEach((f) => delete f.objectUrl));
+      copy.projects.forEach((p) => p.showcase.forEach((sc) => { delete sc.objectUrl; delete sc.beforeUrl; }));
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(copy, null, 2)], { type: "application/json" }));
+      a.download = `zenn_ios_backup_${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+    }
+    function importLocalJson(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const r = new FileReader();
+      r.onload = () => {
+        try {
+          const p = JSON.parse(r.result);
+          state = { ...structuredClone(DEFAULT_STATE), ...p, settings: { ...DEFAULT_STATE.settings, ...(p.settings || {}) } };
+          selectedSubjectId = state.subjects[0]?.id || null;
+          selectedProjectId = state.projects[0]?.id || null;
+          applyAppearance(); saveState(); renderAll(); showToast("Backup restored");
+        } catch (_) { showToast("Invalid JSON"); }
+      };
+      r.readAsText(file); e.target.value = "";
+    }
+    function resetDemoData() {
+      state = structuredClone(DEFAULT_STATE);
+      selectedSubjectId = state.subjects[0]?.id || null;
+      selectedProjectId = state.projects[0]?.id || null;
+      applyAppearance(); saveState(); renderAll(); showToast("Demo data restored");
+    }
+
+    // =========================================================================
+    // 11. USER PROFILE & 100-MEDAL ACHIEVEMENTS
+    // =========================================================================
+    const BANNER_PRESETS = {
+      emerald: "linear-gradient(135deg, #1b4332 0%, #2d6a4f 58%, #52b788 100%)",
+      moss: "linear-gradient(135deg, #3a4f2c 0%, #62864f 60%, #a3b18a 100%)",
+      dusk: "linear-gradient(135deg, #0c1d21 0%, #256463 58%, #6bc4b6 100%)",
+      noir: "linear-gradient(135deg, #030706 0%, #065f46 60%, #34d399 100%)"
+    };
+
+    function buildStudyMedalsCatalog() {
+      const medals = [];
+      const tierFor = (i, total) => {
+        const r = i / total;
+        if (r < 0.25) return "bronze";
+        if (r < 0.5) return "silver";
+        if (r < 0.72) return "gold";
+        if (r < 0.9) return "emerald";
+        return "mythic";
+      };
+      [1, 2, 3, 5, 8, 10, 15, 20, 25, 30, 40, 50, 65, 80, 100, 125, 150, 180, 210, 250, 300, 360, 420, 500, 600].forEach((hrs, idx, arr) => {
+        medals.push({ id: `hr_${hrs}`, code: `H${String(idx + 1).padStart(2, "0")}`, category: "hours", tier: tierFor(idx, arr.length), title: `${hrs}h Canopy Session`, desc: `Log ${hrs} total study hour${hrs === 1 ? "" : "s"}.`, target: hrs * 60, metric: "minutes" });
+      });
+      [1, 2, 3, 5, 8, 10, 12, 15, 20, 25, 30, 35, 40, 45, 50, 60, 70, 80, 90, 100, 120, 140, 160, 180, 200].forEach((cnt, idx, arr) => {
+        medals.push({ id: `pp_${cnt}`, code: `P${String(idx + 1).padStart(2, "0")}`, category: "papers", tier: tierFor(idx, arr.length), title: `${cnt} Paper${cnt === 1 ? "" : "s"} Logged`, desc: `Record ${cnt} past paper${cnt === 1 ? "" : "s"}.`, target: cnt, metric: "papersCount" });
+      });
+      [1, 2, 3, 5, 7, 10, 12, 15, 18, 20, 25, 30, 35, 40, 45, 50, 60, 75, 90, 100].forEach((cnt, idx, arr) => {
+        medals.push({ id: `ag_${cnt}`, code: `A${String(idx + 1).padStart(2, "0")}`, category: "grades", tier: tierFor(idx, arr.length), title: `${cnt}× Grade A Seal`, desc: `Score 75%+ on ${cnt} past paper${cnt === 1 ? "" : "s"}.`, target: cnt, metric: "aGrades" });
+      });
+      [1, 2, 3, 5, 8, 10, 15, 20, 25, 35, 50, 70, 90, 120, 150].forEach((cnt, idx, arr) => {
+        medals.push({ id: `vc_${cnt}`, code: `V${String(idx + 1).padStart(2, "0")}`, category: "vault", tier: tierFor(idx, arr.length), title: `${cnt} Vault & Card Craft`, desc: `Collect ${cnt} combined notes and flashcards.`, target: cnt, metric: "vaultAndCards" });
+      });
+      [
+        { id: "st_1", title: "First Seed", desc: "Add at least 1 subject.", metric: "subjectsCount", target: 1 },
+        { id: "st_2", title: "Triad Canopy", desc: "Maintain 3+ subjects.", metric: "subjectsCount", target: 3 },
+        { id: "st_3", title: "Polymath Grove", desc: "Maintain 6+ subjects.", metric: "subjectsCount", target: 6 },
+        { id: "st_4", title: "Pass S Threshold", desc: "Score 20%+ on a paper.", metric: "maxPct", target: 20 },
+        { id: "st_5", title: "Pass C Threshold", desc: "Score 32%+ on a paper.", metric: "maxPct", target: 32 },
+        { id: "st_6", title: "Pass B Threshold", desc: "Score 50%+ on a paper.", metric: "maxPct", target: 50 },
+        { id: "st_7", title: "Distinction A", desc: "Score 75%+ on a paper.", metric: "maxPct", target: 75 },
+        { id: "st_8", title: "Summit 90+", desc: "Score 90%+ on a paper.", metric: "maxPct", target: 90 },
+        { id: "st_9", title: "Perfect 98+", desc: "Score 98%+ on a paper.", metric: "maxPct", target: 98 },
+        { id: "st_10", title: "Avg C Standing", desc: "Keep average at 32%+.", metric: "avgPct", target: 32 },
+        { id: "st_11", title: "Avg B Standing", desc: "Keep average at 50%+.", metric: "avgPct", target: 50 },
+        { id: "st_12", title: "Avg A Standing", desc: "Keep average at 75%+.", metric: "avgPct", target: 75 },
+        { id: "st_13", title: "Syllabus Starter", desc: "Complete 1 syllabus item.", metric: "syllabusDone", target: 1 },
+        { id: "st_14", title: "Syllabus Halfway", desc: "Complete 5 syllabus items.", metric: "syllabusDone", target: 5 },
+        { id: "st_15", title: "Syllabus Master", desc: "Complete 10 syllabus items.", metric: "syllabusDone", target: 10 }
+      ].forEach((d, idx, arr) => {
+        medals.push({ ...d, code: `S${String(idx + 1).padStart(2, "0")}`, category: "milestones", tier: tierFor(idx, arr.length) });
+      });
+      return medals;
+    }
+    const STUDY_MEDALS = buildStudyMedalsCatalog();
+
+    function computeMedalMetrics() {
+      const minutes = state.subjects.reduce((a, s) => a + (s.studyMinutes || 0), 0);
+      const papersCount = state.papers.length;
+      const pcts = state.papers.map((p) => (p.marks / Math.max(p.maxMarks, 1)) * 100);
+      const aGrades = state.papers.filter((p) => computeGrade(p.marks, p.maxMarks).letter === "A").length;
+      const filesCount = state.subjects.reduce((a, s) => a + (s.files?.length || 0), 0);
+      const vaultAndCards = filesCount + (state.flashcards?.length || 0);
+      const subjectsCount = state.subjects.length;
+      const maxPct = pcts.length ? Math.max(...pcts) : 0;
+      const avgPct = pcts.length ? pcts.reduce((a, b) => a + b, 0) / pcts.length : 0;
+      const syllabusDone = (state.syllabus || []).filter((s) => s.done).length;
+      return { minutes, papersCount, aGrades, vaultAndCards, subjectsCount, maxPct, avgPct, syllabusDone };
+    }
+    function evaluateAndNotifyMedals() {
+      const metrics = computeMedalMetrics();
+      const unlocked = STUDY_MEDALS.filter((m) => (metrics[m.metric] || 0) >= m.target);
+      const unlockedIds = new Set(unlocked.map((m) => m.id));
+      const newlyUnlocked = unlocked.filter((m) => !previouslyUnlockedIds.has(m.id));
+      previouslyUnlockedIds = unlockedIds;
+      const pill = document.getElementById("userMedalSummaryPill");
+      if (pill) pill.textContent = `${unlocked.length} / ${STUDY_MEDALS.length} Medals`;
+      if (newlyUnlocked.length > 0 && document.getElementById("bootScreen")?.classList.contains("is-hidden")) {
+        showToast(`Medal Unlocked: ${newlyUnlocked[0].title}`);
+      }
+      return { unlocked, metrics };
+    }
+    function setAchievementCategory(cat) {
+      achievementCategory = cat;
+      document.querySelectorAll("#achievementCategoryTabs .ios-seg-btn").forEach((b) => b.classList.toggle("active", b.dataset.acat === cat));
+      renderAchievementsVault();
+    }
+    function completeInitialProfileSetup() {
+      const name = document.getElementById("setupNameInput").value.trim();
+      if (!name) return showToast("Enter your name first");
+      state.profile = {
+        ...(state.profile || {}),
+        setupComplete: true,
+        name,
+        role: document.getElementById("setupRoleInput").value.trim() || "Study Sanctuary Member",
+        workTime: document.getElementById("setupWorkTimeInput").value.trim() || "Flexible",
+        bio: document.getElementById("setupBioInput").value.trim() || state.profile.bio
+      };
+      saveState(); renderProfileCard(); showToast("Profile saved!");
+    }
+    function renderProfileCard() {
+      const p = state.profile || DEFAULT_STATE.profile;
+      const name = p.name || "Scholar Name";
+      const initials = name.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join("") || "ZN";
+
+      const setupForm = document.getElementById("userSetupFormCard");
+      const editHint = document.getElementById("userEditInSettingsHint");
+      if (setupForm && editHint) {
+        setupForm.classList.toggle("hidden", !!p.setupComplete);
+        editHint.classList.toggle("hidden", !p.setupComplete);
+        if (p.setupComplete) editHint.classList.add("flex");
+      }
+      const nameInp = document.getElementById("profileNameInput");
+      if (nameInp && document.activeElement !== nameInp) nameInp.value = p.name || "";
+      const roleInp = document.getElementById("profileRoleInput");
+      if (roleInp && document.activeElement !== roleInp) roleInp.value = p.role || "";
+      const workInp = document.getElementById("profileWorkTimeInput");
+      if (workInp && document.activeElement !== workInp) workInp.value = p.workTime || "";
+      const bioInp = document.getElementById("profileBioInput");
+      if (bioInp && document.activeElement !== bioInp) bioInp.value = p.bio || "";
+      const presetSel = document.getElementById("profileBannerPreset");
+      if (presetSel && document.activeElement !== presetSel) presetSel.value = p.bannerUrl ? "custom" : (p.bannerPreset || "emerald");
+
+      document.getElementById("userAvatarBadge").textContent = initials;
+      document.getElementById("userTitleTag").textContent = p.role || "Forest Initiate";
+      document.getElementById("userDisplayName").textContent = name;
+      document.getElementById("userDisplayBio").textContent = p.bio || "";
+      document.getElementById("userWorkWindowPill").textContent = `Work: ${p.workTime || "Flexible"}`;
+
+      const bannerEl = document.getElementById("userBannerPreview");
+      const bannerImg = document.getElementById("userBannerImg");
+      if (p.bannerUrl) { bannerImg.src = p.bannerUrl; bannerImg.classList.remove("hidden"); }
+      else { bannerImg.classList.add("hidden"); bannerEl.style.background = BANNER_PRESETS[p.bannerPreset] || BANNER_PRESETS.emerald; }
+    }
+    function saveProfileFromInputs() {
+      const preset = document.getElementById("profileBannerPreset").value;
+      state.profile = {
+        ...(state.profile || {}),
+        setupComplete: true,
+        name: document.getElementById("profileNameInput").value.trim() || "Scholar Name",
+        role: document.getElementById("profileRoleInput").value.trim() || "Forest Initiate",
+        workTime: document.getElementById("profileWorkTimeInput").value.trim() || "Flexible",
+        bio: document.getElementById("profileBioInput").value.trim(),
+        bannerPreset: preset === "custom" ? (state.profile?.bannerPreset || "emerald") : preset,
+        bannerUrl: preset === "custom" ? (state.profile?.bannerUrl || "") : ""
+      };
+      saveState(); renderProfileCard();
+    }
+    async function handleProfileBannerUpload(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      await idbPutBlob("profile_banner", file);
+      state.profile = { ...(state.profile || {}), bannerUrl: URL.createObjectURL(file), bannerPreset: "custom" };
+      saveState(); renderProfileCard(); showToast("Updated banner");
+    }
+    function renderAchievementsVault() {
+      const { unlocked, metrics } = evaluateAndNotifyMedals();
+      const unlockedSet = new Set(unlocked.map((m) => m.id));
+      const pct = Math.round((unlocked.length / STUDY_MEDALS.length) * 100);
+      document.getElementById("achievementProgressText").textContent = `${unlocked.length} of ${STUDY_MEDALS.length} unlocked.`;
+      document.getElementById("achievementProgressBar").style.width = `${pct}%`;
+
+      const q = (document.getElementById("achievementSearchInput")?.value || "").toLowerCase().trim();
+      const filtered = STUDY_MEDALS.filter((m) => {
+        if (achievementCategory === "unlocked" && !unlockedSet.has(m.id)) return false;
+        if (!["all", "unlocked"].includes(achievementCategory) && m.category !== achievementCategory) return false;
+        if (q && !m.title.toLowerCase().includes(q) && !m.desc.toLowerCase().includes(q)) return false;
+        return true;
+      });
+      document.getElementById("achievementsGrid").innerHTML = filtered.map((m) => {
+        const isDone = unlockedSet.has(m.id);
+        const cur = Math.min(m.target, metrics[m.metric] || 0);
+        const barPct = Math.round((cur / Math.max(m.target, 1)) * 100);
+        return `
+          <div class="medal-card ${isDone ? "is-unlocked" : "is-locked"} flex items-center justify-between gap-2.5">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <div class="medal-stamp tier-${m.tier}">${m.code}</div>
+              <div class="min-w-0">
+                <p class="text-xs font-extrabold truncate">${escapeHtml(m.title)}</p>
+                <p class="text-[11px] truncate" style="color: var(--text-secondary);">${escapeHtml(m.desc)}</p>
+              </div>
+            </div>
+            <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full shrink-0" style="background: var(--accent-soft);">${isDone ? "Earned" : `${barPct}%`}</span>
+          </div>`;
+      }).join("");
+    }
+
+    // =========================================================================
+    // 12. VIEW RENDERERS
+    // =========================================================================
+    function renderAll() {
+      const timerSel = document.getElementById("timerSubjectSelect");
+      if (timerSel) {
+        const prev = timerSel.value;
+        timerSel.innerHTML = state.subjects.map((s) => `<option value="${s.id}">${escapeHtml(s.name)}</option>`).join("");
+        if (state.subjects.some((s) => s.id === prev)) timerSel.value = prev;
+      }
+      renderZencutryHome();
+      renderVaultView();
+      renderFlashcardsView();
+      renderPapersView();
+      renderFreelanceView();
+      renderProfileCard();
+      renderAchievementsVault();
+    }
+
+    function renderZencutryHome() {
+      const totalMins = state.subjects.reduce((a, s) => a + (s.studyMinutes || 0), 0);
+      document.getElementById("kpiStudyTime").textContent = formatMinutes(totalMins);
+      document.getElementById("kpiPapersCount").textContent = state.papers.length;
+      document.getElementById("kpiAvgScore").textContent = state.papers.length ? `${(state.papers.reduce((a, p) => a + (p.marks / Math.max(p.maxMarks, 1)) * 100, 0) / state.papers.length).toFixed(1)}%` : "—";
+      document.getElementById("kpiProjectsCount").textContent = state.projects.length;
+
+      renderBarChart("homeBarChart", "jumpToSubjectPapers");
+      renderLineChart("homeLineChart", state.papers);
+
+      const recent = state.papers.slice(-4);
+      const avgRecent = recent.length ? `${(recent.reduce((a, p) => a + (p.marks / Math.max(p.maxMarks, 1)) * 100, 0) / recent.length).toFixed(1)}%` : "—";
+      document.getElementById("weeklyReviewStats").innerHTML = `
+        <div class="liquid-card-inner p-2.5 text-center"><p class="text-[10px]" style="color:var(--text-muted)">Logged</p><p class="text-sm font-extrabold">${formatMinutes(totalMins)}</p></div>
+        <div class="liquid-card-inner p-2.5 text-center"><p class="text-[10px]" style="color:var(--text-muted)">Recent Avg</p><p class="text-sm font-extrabold">${avgRecent}</p></div>
+        <div class="liquid-card-inner p-2.5 text-center"><p class="text-[10px]" style="color:var(--text-muted)">Reviewed</p><p class="text-sm font-extrabold">${state.flashcardStats.reviewedCount || 0}</p></div>`;
+      const counts = { A: 0, B: 0, C: 0, S: 0, F: 0 };
+      state.papers.forEach((p) => counts[computeGrade(p.marks, p.maxMarks).letter]++);
+      document.getElementById("weeklyGradeDist").innerHTML = Object.entries(counts).map(([k, v]) => `<span class="grade-badge grade-${k}">${k}: ${v}</span>`).join("");
+
+      const now = new Date();
+      document.getElementById("examCountdownList").innerHTML = state.exams.map((ex) => {
+        const days = Math.ceil((new Date(ex.date + "T00:00:00") - now) / 86400000);
+        return `<div class="liquid-card-inner p-3 flex items-center justify-between"><span class="text-xs font-bold truncate">${escapeHtml(ex.title)}</span><span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full" style="background:var(--accent-soft)">${days >= 0 ? days + "d" : "Done"}</span></div>`;
+      }).join("");
+
+      const done = state.syllabus.filter((s) => s.done).length;
+      const pct = state.syllabus.length ? Math.round((done / state.syllabus.length) * 100) : 0;
+      document.getElementById("syllabusProgressLabel").textContent = `${pct}%`;
+      document.getElementById("syllabusProgressBar").style.width = `${pct}%`;
+      document.getElementById("syllabusChecklist").innerHTML = state.syllabus.map((s) => `<label class="flex items-center gap-2 text-xs font-semibold cursor-pointer"><input type="checkbox" ${s.done ? "checked" : ""} onchange="toggleSyllabusItem('${s.id}')" class="accent-[#2d6a4f]"/><span class="${s.done ? "line-through opacity-60" : ""}">${escapeHtml(s.text)}</span></label>`).join("");
+
+      const weak = [...state.papers].filter((p) => (p.marks / Math.max(p.maxMarks, 1)) * 100 < 65 || (p.topics && p.topics.length)).slice(0, 4);
+      document.getElementById("homeRevisitQueue").innerHTML = weak.length
+        ? weak.map((p) => `<div onclick="jumpToSubjectPapers('${p.subjectId}')" class="liquid-card-inner p-3 cursor-pointer"><p class="text-xs font-bold truncate">${escapeHtml(p.title)}</p><p class="text-[11px]" style="color:var(--text-muted)">${escapeHtml((p.topics || []).join(", ") || "Low score review")}</p></div>`).join("")
+        : `<p class="text-xs" style="color:var(--text-muted)">All papers above target.</p>`;
+    }
+
+    function renderVaultView() {
+      document.getElementById("vaultSubjectPills").innerHTML = state.subjects.map((s) => {
+        const active = s.id === selectedSubjectId;
+        return `<button onclick="selectVaultSubject('${s.id}')" class="shrink-0 px-3.5 py-2 rounded-full text-xs font-bold cursor-pointer transition ${active ? "text-white shadow" : ""}" style="background:${active ? "var(--accent-primary)" : "var(--accent-soft)"}">${escapeHtml(s.name)}</button>`;
+      }).join("");
+      const sub = state.subjects.find((s) => s.id === selectedSubjectId);
+      const grid = document.getElementById("vaultFilesGrid");
+      if (!sub) return (grid.innerHTML = "");
+      document.getElementById("vaultSubjectTitle").textContent = sub.name;
+      document.getElementById("vaultSubjectTime").textContent = `Notes: ${formatSeconds(sub.noteSeconds || 0)}`;
+      grid.innerHTML = sub.files.length
+        ? sub.files.map((f) => `<div onclick="openVaultFilePreview('${f.id}')" class="liquid-card-inner p-3.5 flex items-center justify-between cursor-pointer"><div class="min-w-0"><p class="text-xs font-bold truncate">${escapeHtml(f.name)}</p><p class="text-[10px]" style="color:var(--text-muted)">${f.addedOn} • Tap to read &amp; time</p></div><span class="text-[11px] font-bold px-2.5 py-1 rounded-full" style="background:var(--accent-soft)">Open</span></div>`).join("")
+        : `<div class="liquid-card-inner p-5 text-center text-xs" style="color:var(--text-muted)">No files yet. Tap + Note/PDF to attach.</div>`;
+    }
+
+    function renderFlashcardsView() {
+      const sel = document.getElementById("flashcardSubjectFilter");
+      if (!sel) return;
+      const prev = sel.value || "ALL";
+      sel.innerHTML = `<option value="ALL">All Subjects</option>` + state.subjects.map((s) => `<option value="${s.id}">${escapeHtml(s.name)}</option>`).join("");
+      if (prev === "ALL" || state.subjects.some((s) => s.id === prev)) sel.value = prev;
+      const cards = sel.value === "ALL" ? state.flashcards : state.flashcards.filter((c) => c.subjectId === sel.value);
+      const due = cards.filter((c) => (c.nextReview || 0) <= Date.now());
+      document.getElementById("fcDueLabel").textContent = `${due.length} due`;
+      document.getElementById("fcSessionTimer").textContent = formatClockMMSS(fcSessionSeconds);
+      document.getElementById("fcTotalTime").textContent = formatSeconds(state.flashcardStats.totalSeconds || 0);
+      document.getElementById("fcTotalReviewed").textContent = state.flashcardStats.reviewedCount || 0;
+
+      const active = cards.find((c) => c.id === activeFlashcardId) || due[0] || cards[0] || null;
+      activeFlashcardId = active ? active.id : null;
+      document.getElementById("fcFrontText").textContent = active ? active.front : "No cards in deck.";
+      document.getElementById("fcBackText").textContent = active ? active.back : "";
+      document.getElementById("flashcardsDeckList").innerHTML = cards.map((c) => `<button onclick="activeFlashcardId='${c.id}';document.getElementById('flashcardInner').classList.remove('is-flipped');renderFlashcardsView()" class="text-left p-2 rounded-xl text-xs font-semibold truncate" style="background:var(--accent-soft)">${escapeHtml(c.front)}</button>`).join("");
+    }
+
+    function renderPapersView() {
+      const sel = document.getElementById("paperSubjectFilter");
+      const prev = sel.value || "ALL";
+      sel.innerHTML = `<option value="ALL">All Subjects</option>` + state.subjects.map((s) => `<option value="${s.id}">${escapeHtml(s.name)}</option>`).join("");
+      if (prev === "ALL" || state.subjects.some((s) => s.id === prev)) sel.value = prev;
+      const filtered = sel.value === "ALL" ? state.papers : state.papers.filter((p) => p.subjectId === sel.value);
+      renderLineChart("papersLineChart", filtered);
+      document.getElementById("papersFilteredSummary").textContent = `${filtered.length}`;
+      document.getElementById("papersLogList").innerHTML = [...filtered].sort((a, b) => b.date.localeCompare(a.date)).map((p) => {
+        const sub = state.subjects.find((s) => s.id === p.subjectId);
+        const g = computeGrade(p.marks, p.maxMarks);
+        return `<div class="liquid-card-inner p-3.5 flex flex-col gap-2">
+          <div class="flex items-start justify-between gap-2">
+            <div class="min-w-0">
+              <p class="text-xs font-extrabold truncate">${escapeHtml(p.title)}</p>
+              <p class="text-[11px]" style="color:var(--accent-highlight)">${escapeHtml(sub?.name || "")} • ${p.date}</p>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <span class="grade-badge grade-${g.letter}">${g.letter}</span>
+              <span class="text-xs font-extrabold px-2 py-0.5 rounded-full" style="background:var(--accent-soft)">${p.marks}/${p.maxMarks}</span>
+            </div>
+          </div>
+          <div class="flex items-center justify-end gap-1.5 pt-1 border-t" style="border-color: var(--input-border);">
+            ${p.pdfName ? `<button onclick="openPaperPdf('${p.id}')" class="btn-liquid-glass text-[11px] !py-1 !px-2.5">PDF</button>` : ""}
+            <button onclick="openPaperModal('${p.id}')" class="btn-liquid-glass text-[11px] !py-1 !px-2.5">Edit</button>
+            <button onclick="deletePaper('${p.id}')" class="btn-liquid-glass text-[11px] !py-1 !px-2.5 text-red-600">Delete</button>
+          </div>
+        </div>`;
+      }).join("");
+
+      const thresholds = [["A", 75], ["B", 50], ["C", 32], ["S", 20]];
+      document.getElementById("gradeBoundaryGrid").innerHTML = state.subjects.map((s) => {
+        const sp = state.papers.filter((p) => p.subjectId === s.id);
+        const avg = sp.length ? sp.reduce((a, p) => a + (p.marks / Math.max(p.maxMarks, 1)) * 100, 0) / sp.length : 0;
+        const next = thresholds.find(([, t]) => avg < t);
+        return `<div class="liquid-card-inner p-2.5 flex items-center justify-between text-xs"><span class="font-bold">${escapeHtml(s.name)} (${avg.toFixed(1)}%)</span><span class="font-semibold" style="color:var(--accent-highlight)">${next ? `${(next[1] - avg).toFixed(1)}% to ${next[0]}` : "Top A"}</span></div>`;
+      }).join("");
+    }
+
+    function renderFreelanceView() {
+      document.getElementById("freelanceProjectPills").innerHTML = state.projects.map((p) => {
+        const active = p.id === selectedProjectId;
+        return `<button onclick="selectedProjectId='${p.id}';renderFreelanceView()" class="shrink-0 px-3.5 py-2 rounded-full text-xs font-bold cursor-pointer ${active ? "text-white shadow" : ""}" style="background:${active ? "var(--accent-primary)" : "var(--accent-soft)"}">${escapeHtml(p.title)}</button>`;
+      }).join("");
+      const proj = state.projects.find((p) => p.id === selectedProjectId);
+      const gallery = document.getElementById("showcaseGalleryGrid");
+      if (!proj) return (gallery.innerHTML = "");
+      document.getElementById("projDetailTitle").textContent = proj.title;
+      document.getElementById("projDetailMeta").textContent = caseStudyMode ? proj.client : `${proj.client} • Due ${proj.deadline}`;
+      document.getElementById("projPipelineBar").innerHTML = ["Inquiry", "Draft", "Revision", "Delivered"].map((st) => `<button onclick="setProjectStage('${st}')" class="ios-seg-btn ${proj.status === st ? "active" : ""}">${st}</button>`).join("");
+      const total = parseMoney(proj.budget), dep = parseMoney(proj.deposit);
+      document.getElementById("projFinanceStrip").innerHTML = caseStudyMode ? "" : `<span class="px-2.5 py-1 rounded-full" style="background:var(--accent-soft)">Total: $${total}</span><span class="px-2.5 py-1 rounded-full" style="background:var(--accent-soft)">Deposit: $${dep}</span><span class="px-2.5 py-1 rounded-full" style="background:var(--accent-soft)">Due: $${Math.max(0, total - dep)}</span>`;
+      document.getElementById("projDetailNotes").textContent = proj.notes || "";
+      document.getElementById("caseStudyToggleBtn").textContent = caseStudyMode ? "Case: ON" : "Case: OFF";
+      document.getElementById("quoteBtn").classList.toggle("hidden", caseStudyMode);
+      document.getElementById("deleteProjBtn").classList.toggle("hidden", caseStudyMode);
+      gallery.innerHTML = proj.showcase.length
+        ? proj.showcase.map((item) => `<div onclick="openShowcaseItem('${item.id}')" class="liquid-card-inner overflow-hidden cursor-pointer"><div class="h-24 flex items-center justify-center bg-gradient-to-br from-[#1b4332] to-[#40916c] text-white text-[11px] font-bold uppercase">${escapeHtml(item.kind)}</div><div class="p-2.5"><p class="text-xs font-bold truncate">${escapeHtml(item.label)}</p></div></div>`).join("")
+        : `<div class="col-span-full liquid-card-inner p-5 text-center text-xs" style="color:var(--text-muted)">No showcase items yet.</div>`;
+    }
+
+    window.addEventListener("DOMContentLoaded", async () => {
+      try {
+        const savedBanner = await idbGetBlob("profile_banner");
+        if (savedBanner) state.profile = { ...(state.profile || {}), bannerUrl: URL.createObjectURL(savedBanner) };
+        applyAppearance();
+        updateTimerDisplay();
+        renderAll();
+        positionTabIndicator();
+        startBootSequence();
+      } catch (err) {
+        dismissBootScreen();
+      }
+    });
+  </script>
+</body>
+</html>
